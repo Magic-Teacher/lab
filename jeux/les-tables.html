@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Les tables</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+  --bg:#0B0918; --card:#15122B; --card2:#1D1940; --ink:#F1ECFF; --soft:#C9C1EC;
+  --acc:#B08CFF; --accg:rgba(176,140,255,.35); --good:#6FEA9E; --bad:#FF7A85;
+  --font:'Andika',Verdana,serif;
+  --magic:'Uncial Antiqua',Georgia,serif;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:19px;line-height:1.5;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+.floor{position:fixed;left:50%;top:20vh;width:980px;height:980px;margin-left:-490px;border-radius:50%;border:1px solid rgba(176,140,255,.12);pointer-events:none}
+.wrap{position:relative;max-width:1020px;margin:0 auto;padding:24px 16px 60px}
+
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-bottom:20px}
+.pill{font:inherit;font-weight:700;font-size:.95rem;color:var(--ink);background:transparent;border:1.5px solid rgba(241,236,255,.35);border-radius:999px;padding:8px 18px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.pill:hover{border-color:var(--ink)}
+.bar .spacer{margin-right:auto}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid rgba(241,236,255,.35);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-size:.9rem;font-weight:700;background:transparent;color:var(--soft);border:0;padding:8px 14px;min-height:42px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+h1{font-family:var(--magic);font-weight:400;font-size:clamp(34px,6vw,54px);line-height:1.1;margin:8px 0 6px;text-align:center;text-shadow:0 0 20px rgba(79,227,232,.4),0 0 40px rgba(176,140,255,.3)}
+.lead{text-align:center;color:var(--soft);margin:0 0 26px;font-size:1.1rem}
+h2{font-family:var(--magic);font-weight:400;font-size:30px;line-height:1.15;margin:0 0 12px;color:var(--acc)}
+h3{font-size:1.05rem;font-weight:700;color:var(--soft);margin:26px 0 12px;text-transform:uppercase;letter-spacing:.06em}
+
+/* menu */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{font:inherit;text-align:left;color:var(--ink);background:var(--card);border:2px solid rgba(241,236,255,.14);border-radius:20px;padding:22px;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.card:hover,.card:focus-visible{border-color:var(--acc);box-shadow:0 0 24px var(--accg);transform:translateY(-2px)}
+.card .em{font-size:40px;line-height:1}
+.card .t{font-weight:700;font-size:1.3rem}
+.card .d{color:var(--soft);font-size:1rem}
+.card .rec{color:var(--acc);font-size:.95rem;font-weight:700}
+.selbox{background:var(--card);border:2px solid rgba(241,236,255,.14);border-radius:20px;padding:16px 16px 12px;margin:0 0 16px;text-align:center}
+.selbox .lbl{display:block;font-weight:700;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chip{font:inherit;font-weight:700;font-size:1.2rem;min-width:54px;min-height:50px;padding:4px 12px;border-radius:14px;border:2px solid rgba(241,236,255,.3);background:transparent;color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.chip.all{font-size:1rem}
+.chips.big .chip{min-width:88px;min-height:76px;font-size:1.9rem;border-radius:18px}
+.chip .s{font-size:.75em;margin-left:4px}
+.note{color:var(--soft);font-size:.95rem;margin:10px 0 0}
+
+/* question */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:16px;height:16px;border-radius:4px;border:2px solid rgba(241,236,255,.25)}
+.dot.rv{border-style:dashed}
+.dot.cur{border-color:var(--acc)}
+.dot.ok{background:var(--good);border-color:var(--good)}
+.dot.ko{background:var(--bad);border-color:var(--bad)}
+.dot.meh{background:#FFD43B;border-color:#FFD43B}
+.count{color:var(--soft);font-size:.95rem}
+.tip{background:var(--card2);border-radius:16px;padding:14px 18px;margin:0 0 18px;color:var(--soft)}
+.stage{background:var(--card);border:2px solid var(--acc);border-radius:24px;padding:24px 18px;box-shadow:0 0 30px var(--accg);text-align:center}
+.goal,.glabel{font-size:1.2rem;color:var(--soft);margin:0 0 4px}
+.review{display:inline-block;background:var(--card2);color:var(--acc);border-radius:999px;padding:2px 16px;font-weight:700;margin:0 0 6px}
+.eq{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.22em;font-size:clamp(40px,8vw,68px);font-weight:700;line-height:1.2;margin:8px 0 4px}
+.eq input,.tl input{font:inherit;font-size:inherit;width:3.1ch;text-align:center;color:#15122B;background:#F7F5FF;border:3px solid #9C93C9;border-radius:14px;padding:0 .08em}
+.eq input:focus,.tl input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--accg)}
+input.ok{border-color:var(--good)!important;background:#E3FBEA!important}
+input.ko{border-color:var(--bad)!important;background:#FFE5E8!important}
+input.peek{border-color:#FFD43B!important;background:#FFF6D6!important}
+.tri{display:block;width:min(240px,70%);height:auto;margin:4px auto 0}
+.tri .ln{fill:none;stroke:var(--acc);stroke-width:4;stroke-linejoin:round}
+.tri circle{fill:var(--card2);stroke:var(--acc);stroke-width:3}
+.tri text{fill:var(--ink);font-family:var(--font);font-weight:700;font-size:30px;text-anchor:middle;dominant-baseline:central}
+.tri text.miss{fill:var(--acc)}
+.tri text.op{font-size:26px;fill:var(--soft)}
+.fb{min-height:3em;margin-top:14px;font-size:1.2rem;font-weight:700}
+.fb.ok{color:var(--good)}
+.fb.ko{color:var(--bad)}
+.fb.hint{color:var(--ink);font-weight:400}
+.fb .sub{display:block;font-weight:400;color:var(--soft);font-size:1.05rem;margin-top:4px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.btn{font:inherit;font-weight:700;font-size:1.05rem;border-radius:999px;padding:12px 24px;min-height:50px;cursor:pointer;border:2px solid var(--acc);background:transparent;color:var(--ink)}
+.btn.primary{background:var(--acc);color:var(--bg)}
+
+/* the grid */
+.gridbox{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;width:min(100%,560px)}
+.grid>*{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:6px;font:inherit;font-size:clamp(11px,2.3vw,17px);padding:0;border:0;min-width:0}
+.gc{background:var(--card);color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(241,236,255,.08)}
+.gc:hover{box-shadow:inset 0 0 0 2px var(--soft)}
+.gc.in{background:var(--accg)}
+.gc.tab{box-shadow:inset 0 0 0 2px var(--acc)}
+.gc.sel{background:var(--acc);color:var(--bg);font-weight:700}
+.gc.mir{outline:3px dashed var(--acc);outline-offset:-3px;font-weight:700}
+.gh{background:var(--card2);color:var(--acc);font-weight:700;cursor:pointer}
+.gh.on{background:var(--acc);color:var(--bg)}
+.corner{background:transparent;color:var(--soft)}
+.ginfo{flex:1 1 280px;max-width:420px;background:var(--card);border-radius:20px;padding:18px 20px}
+.ginfo .big{font-size:2.4rem;font-weight:700;margin:0 0 6px;color:var(--acc)}
+.ginfo p{margin:0 0 12px}
+.ginfo .fam{background:var(--card2);border-radius:12px;padding:8px 12px}
+.tools{display:flex;justify-content:center;margin:0 0 14px}
+
+/* learning a table */
+.steps{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.st{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(241,236,255,.25);font-weight:700}
+.st.cur{border-color:var(--acc);color:var(--acc)}
+.st.ok{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.tablist{display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:8px 22px;max-width:640px;margin:0 auto}
+@media (max-width:600px){.tablist{grid-auto-flow:row;grid-template-rows:none}}
+.tl{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border-radius:14px;padding:6px 14px;font-size:1.6rem;font-weight:700;min-height:62px}
+.tl b{color:var(--acc)}
+.tl .lab-say{margin-left:auto}
+.astuce{max-width:640px;margin:18px auto 0;background:var(--card2);border-radius:16px;padding:14px 18px;color:var(--soft)}
+.astuce b{color:var(--ink)}
+
+/* challenge */
+.timer{height:14px;background:var(--card2);border-radius:999px;overflow:hidden;margin:0 0 8px}
+.tbar{height:100%;width:100%;background:var(--acc);transition:width .2s linear}
+.tline{display:flex;justify-content:space-between;color:var(--soft);margin:0 0 14px}
+.tline b{color:var(--ink);font-size:1.3rem}
+
+/* results */
+.result{text-align:center}
+.grade{display:inline-block;font-family:var(--magic);font-size:72px;line-height:1;color:var(--acc);border:4px solid var(--acc);border-radius:50%;padding:22px 28px;margin:10px 0 14px;box-shadow:0 0 30px var(--accg)}
+.comment{font-family:var(--magic);font-size:2rem;margin:0 0 6px}
+.newrec{display:inline-block;background:var(--acc);color:var(--bg);font-weight:700;border-radius:999px;padding:4px 14px;margin:6px 0}
+.missed{margin:18px auto 0;max-width:560px;background:var(--card);border-radius:18px;padding:14px 18px}
+.missed p{margin:0 0 8px;color:var(--soft)}
+.missed ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.missed li{background:var(--card2);border-radius:10px;padding:4px 12px;font-weight:700;font-size:1.2rem}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="floor" aria-hidden="true"></div>
+<div class="wrap">
+  <nav class="bar">
+    <a class="pill" id="portal" href="../index.html">‹ Portail</a>
+    <button type="button" class="pill" id="menuBtn" hidden>Menu</button>
+    <span class="spacer"></span>
+    <div class="seg" role="group" aria-label="Langue / Language">
+      <button type="button" data-lang="fr">Français</button>
+      <button type="button" data-lang="en">English</button>
+    </div>
+  </nav>
+  <main id="app"></main>
+</div>
+<script src="../liens.js"></script>
+<script src="outils.js"></script>
+<script>
+(function(){
+  /* The division sign. French classes often write 56 : 8, American classes 56 ÷ 8.
+     If your French-track colleagues use ÷, change ':' to '÷' below. */
+  const DIV = { fr: ':', en: '÷' };
+
+  /* Tables already selected when a class opens the exercise (students can change them). */
+  const PRESETS = { ce1: [2, 3, 4, 5], ce2: [2, 3, 4, 5, 6, 7, 8, 9], cm1: [2, 3, 4, 5, 6, 7, 8, 9], cm2: [2, 3, 4, 5, 6, 7, 8, 9, 10], club: [2, 3, 4, 5, 6, 7, 8, 9, 10] };
+
+  const TX = {
+    fr: {
+      title: 'Les tables', lead: 'Multiplier et diviser : apprends tes tables, puis deviens rapide !',
+      understand: 'Comprendre et apprendre', practice: 'S’entraîner',
+      yours: 'Tes tables pour t’entraîner', all: 'Toutes', starNote: '★ = une table que tu connais (gagnée dans Apprendre une table)',
+      grid: 'La grille', gridD: 'Explore la grille des tables et découvre ses secrets.',
+      learn: 'Apprendre une table', learnD: 'Lis, écoute, complète, puis récite sans regarder.',
+      mult: 'Multiplier', multD: '10 multiplications avec tes tables.',
+      fam: 'Les familles', famD: 'Trouve le nombre qui manque dans le triangle.',
+      div: 'Diviser', divD: '10 divisions avec tes tables.',
+      defi: 'Le défi 1 minute', defiD: 'Le plus de bonnes réponses possible en 1 minute.',
+      record: s => 'Record : ' + s, stars: n => n + (n > 1 ? ' tables sues ★' : ' table sue ★'),
+      // grid
+      tipGrid: 'Clique sur une case : le rectangle coloré montre la multiplication, compte ses cases ! Clique sur un nombre du bord pour voir toute sa table.',
+      hide: 'Cacher les résultats', showAll: 'Montrer les résultats',
+      hiddenTip: 'Les résultats sont cachés. Dis le résultat dans ta tête, puis clique sur la case pour vérifier.',
+      pickCell: 'Choisis une case dans la grille.',
+      rect: (a, b) => a + (a > 1 ? ' rangées' : ' rangée') + ' de ' + b + (b > 1 ? ' cases' : ' case') + ', cela fait ' + a * b + (a * b > 1 ? ' cases.' : ' case.'),
+      mirror: (a, b, p) => a === b ? 'C’est un carré : ' + a + ' rangées de ' + a + '.' : 'La case ' + b + ' × ' + a + ' donne aussi ' + p + '. La grille est symétrique : il n’y a que la moitié à apprendre !',
+      famTitle: 'Avec les mêmes nombres :',
+      tableIs: n => 'La table de ' + n + ' est dans la ligne ' + n + ' et aussi dans la colonne ' + n + '.',
+      cellLabel: (a, b, p, hid) => a + ' fois ' + b + (hid ? ', caché' : ', ' + p), headLabel: n => 'La table de ' + n,
+      // learn
+      pick: 'Quelle table veux-tu apprendre ?', tableOf: n => 'La table de ' + n,
+      sNames: ['Lis et écoute', 'Complète les trous', 'Sans regarder', 'Dans le désordre'], step: i => 'Étape ' + i + ' sur 4',
+      s1tip: 'Lis la table à voix basse. Clique sur 🔊 pour l’écouter.',
+      s2tip: 'Écris les résultats qui manquent.',
+      s3tip: 'Toute la table est cachée. Écris les résultats sans regarder.',
+      s4tip: 'Les calculs arrivent dans le désordre. 9 bonnes réponses sur 10 = une étoile ★',
+      astuce: 'Astuce :', listenAll: '🔊 Écouter toute la table', ready: 'J’ai lu la table',
+      allGood: 'Tout est juste !', cont: 'Continuer', peekBtn: 'Indice',
+      gotStar: n => 'Tu connais la table de ' + n + ' ! ★', noStar: 'Presque ! Il faut 9 sur 10 pour gagner l’étoile.',
+      retry4: 'Recommencer l’étape 4', other: 'Une autre table',
+      // questions
+      check: 'Vérifier', next: 'Suivant', help: 'Indice', answer: 'Réponse',
+      right: 'Bravo !', rightHelp: 'C’est juste, avec un indice.', wrong: eq => 'Ce n’est pas ça : ' + eq,
+      review: 'On revoit', q: (i, n) => i + ' sur ' + n, famAsk: 'Quel nombre manque ?',
+      hOne: n => 'Une seule fois ' + n + '…',
+      hTen: n => 'Avec 10, on écrit un 0 à droite de ' + n + '.',
+      hDouble: n => 'C’est le double de ' + n + ' : ' + n + ' + ' + n + '.',
+      hCount: (step, times, seq) => 'Compte de ' + step + ' en ' + step + ', ' + times + ' fois : ' + seq,
+      hDiv: (p, d, seq) => 'Compte de ' + d + ' en ' + d + ' jusqu’à ' + p + ', puis compte les bonds : ' + seq,
+      hHalf: p => 'C’est la moitié de ' + p + '.',
+      hDivTen: p => 'Pour diviser par 10, enlève le 0 à la fin de ' + p + '.',
+      // challenge
+      defiTip: 'Tu as 1 minute. Écris la réponse et appuie sur Entrée. Tes erreurs s’afficheront à la fin.',
+      ops: 'Calculs', opMul: 'Multiplications', opDiv: 'Divisions', opBoth: 'Les deux',
+      go: 'C’est parti !', left: 'Temps', goods: n => n + (n > 1 ? ' bonnes réponses' : ' bonne réponse'),
+      timeUp: 'Temps écoulé !',
+      // results
+      again: 'Rejouer', menu: 'Menu', newRec: 'Nouveau record !', toReview: 'À revoir :',
+      comment: r => r === 1 ? 'Parfait !' : r >= .8 ? 'Très bien !' : r >= .6 ? 'Bien, continue !' : 'Entraîne-toi encore !',
+      portal: '‹ Portail',
+      say: { times: 'fois', div: 'divisé par', eq: 'égale', minus: 'moins' }
+    },
+    en: {
+      title: 'Times tables', lead: 'Multiply and divide: learn your tables, then get fast!',
+      understand: 'Understand and learn', practice: 'Practice',
+      yours: 'Your tables for practice', all: 'All', starNote: '★ = a table you know (earned in Learn a table)',
+      grid: 'The grid', gridD: 'Explore the times-table grid and its secrets.',
+      learn: 'Learn a table', learnD: 'Read, listen, fill in, then say it without looking.',
+      mult: 'Multiply', multD: '10 multiplications with your tables.',
+      fam: 'Fact families', famD: 'Find the missing number in the triangle.',
+      div: 'Divide', divD: '10 divisions with your tables.',
+      defi: '1-minute challenge', defiD: 'As many right answers as you can in 1 minute.',
+      record: s => 'Best: ' + s, stars: n => n + (n > 1 ? ' tables known ★' : ' table known ★'),
+      tipGrid: 'Click a square: the colored rectangle shows the multiplication, count its squares! Click a number on the edge to see its whole table.',
+      hide: 'Hide the answers', showAll: 'Show the answers',
+      hiddenTip: 'The answers are hidden. Say the answer in your head, then click the square to check.',
+      pickCell: 'Pick a square in the grid.',
+      rect: (a, b) => a + (a > 1 ? ' rows' : ' row') + ' of ' + b + (b > 1 ? ' squares' : ' square') + ' make ' + a * b + (a * b > 1 ? ' squares.' : ' square.'),
+      mirror: (a, b, p) => a === b ? 'It’s a square: ' + a + ' rows of ' + a + '.' : 'The square ' + b + ' × ' + a + ' is also ' + p + '. The grid is symmetrical: you only need to learn half of it!',
+      famTitle: 'With the same numbers:',
+      tableIs: n => 'The ' + n + ' times table is in row ' + n + ' and also in column ' + n + '.',
+      cellLabel: (a, b, p, hid) => a + ' times ' + b + (hid ? ', hidden' : ', ' + p), headLabel: n => 'The ' + n + ' times table',
+      pick: 'Which table do you want to learn?', tableOf: n => 'The ' + n + ' times table',
+      sNames: ['Read and listen', 'Fill the gaps', 'Without looking', 'Mixed up'], step: i => 'Step ' + i + ' of 4',
+      s1tip: 'Read the table quietly. Click 🔊 to hear it.',
+      s2tip: 'Write the missing answers.',
+      s3tip: 'The whole table is hidden. Write the answers without looking.',
+      s4tip: 'Now the facts come in any order. 9 right out of 10 = a star ★',
+      astuce: 'Tip:', listenAll: '🔊 Listen to the whole table', ready: 'I read the table',
+      allGood: 'All correct!', cont: 'Continue', peekBtn: 'Hint',
+      gotStar: n => 'You know the ' + n + ' times table! ★', noStar: 'Almost! You need 9 out of 10 for the star.',
+      retry4: 'Try step 4 again', other: 'Another table',
+      check: 'Check', next: 'Next', help: 'Hint', answer: 'Answer',
+      right: 'Well done!', rightHelp: 'Correct, with a hint.', wrong: eq => 'Not quite: ' + eq,
+      review: 'Let’s review', q: (i, n) => i + ' of ' + n, famAsk: 'Which number is missing?',
+      hOne: n => 'Just one ' + n + '…',
+      hTen: n => 'With 10, write a 0 to the right of ' + n + '.',
+      hDouble: n => 'It’s double ' + n + ': ' + n + ' + ' + n + '.',
+      hCount: (step, times, seq) => 'Count by ' + step + 's, ' + times + ' times: ' + seq,
+      hDiv: (p, d, seq) => 'Count by ' + d + 's up to ' + p + ', then count the jumps: ' + seq,
+      hHalf: p => 'It’s half of ' + p + '.',
+      hDivTen: p => 'To divide by 10, take the 0 off the end of ' + p + '.',
+      defiTip: 'You have 1 minute. Type the answer and press Enter. Your mistakes will show at the end.',
+      ops: 'Facts', opMul: 'Multiplication', opDiv: 'Division', opBoth: 'Both',
+      go: 'Go!', left: 'Time', goods: n => n + (n > 1 ? ' right answers' : ' right answer'),
+      timeUp: 'Time’s up!',
+      again: 'Play again', menu: 'Menu', newRec: 'New best score!', toReview: 'To review:',
+      comment: r => r === 1 ? 'Perfect!' : r >= .8 ? 'Very good!' : r >= .6 ? 'Good, keep going!' : 'Keep practicing!',
+      portal: '‹ Portal',
+      say: { times: 'times', div: 'divided by', eq: 'equals', minus: 'minus' }
+    }
+  };
+
+  const ASTUCES = {
+    fr: {
+      2: 'ce sont les doubles : 2 × 6, c’est 6 + 6. Tous les résultats sont pairs.',
+      3: 'on ajoute 3 à chaque ligne : 3, 6, 9, 12, 15…',
+      4: 'c’est le double du double : 4 × 6, c’est le double de 12, donc 24.',
+      5: 'les résultats finissent toujours par 0 ou par 5. 5 × 8, c’est la moitié de 10 × 8.',
+      6: 'c’est le double de la table de 3 : 6 × 7, c’est le double de 21, donc 42.',
+      7: 'si tu connais les tables de 2 à 6, tu connais déjà 7 × 2, 7 × 3, 7 × 4, 7 × 5 et 7 × 6. Il reste surtout 7 × 7 = 49, 7 × 8 = 56 et 7 × 9 = 63.',
+      8: 'c’est le double de la table de 4 : 8 × 6, c’est le double de 24, donc 48.',
+      9: 'les dizaines montent (0, 1, 2…) et les unités descendent (9, 8, 7…). 9 × 6, c’est 10 × 6 − 6 = 54.',
+      10: 'on écrit un 0 à droite : 10 × 7 = 70.'
+    },
+    en: {
+      2: 'these are the doubles: 2 × 6 is 6 + 6. Every answer is even.',
+      3: 'add 3 on each line: 3, 6, 9, 12, 15…',
+      4: 'it’s double the double: 4 × 6 is double 12, so 24.',
+      5: 'the answers always end in 0 or 5. 5 × 8 is half of 10 × 8.',
+      6: 'it’s double the 3 times table: 6 × 7 is double 21, so 42.',
+      7: 'if you know the tables from 2 to 6, you already know 7 × 2, 7 × 3, 7 × 4, 7 × 5 and 7 × 6. What’s left is mostly 7 × 7 = 49, 7 × 8 = 56 and 7 × 9 = 63.',
+      8: 'it’s double the 4 times table: 8 × 6 is double 24, so 48.',
+      9: 'the tens go up (0, 1, 2…) and the ones go down (9, 8, 7…). 9 × 6 is 10 × 6 − 6 = 54.',
+      10: 'write a 0 on the right: 10 × 7 = 70.'
+    }
+  };
+
+  /* class, language and color come from the portal link (#cm1-3) */
+  const m = location.hash.match(/^#((ce|cm)([12])(?:-([1-4]))?|club)$/i);
+  const classId = m ? m[1].toLowerCase() : '';
+  const levelId = m && m[2] ? (m[2] + m[3]).toLowerCase() : (classId === 'club' ? 'club' : '');
+  const intl = (typeof SECTION_INTERNATIONALE !== 'undefined' ? SECTION_INTERNATIONALE : ['ce1-1', 'ce2-1', 'cm1-1', 'cm2-1']).map(x => String(x).toLowerCase());
+  const store = { get(k){ try{ return localStorage.getItem('tables-' + k); }catch(e){ return null; } }, set(k, v){ try{ localStorage.setItem('tables-' + k, v); }catch(e){} } };
+  let lang = classId ? (intl.includes(classId) ? 'en' : 'fr') : (store.get('lang') || 'fr');
+  let accent = '#B08CFF';
+  if(typeof NIVEAUX !== 'undefined'){ const nv = NIVEAUX.find(x => x.id === levelId); if(nv) accent = nv.couleur; }
+  if(classId === 'club' && typeof CLUB !== 'undefined') accent = CLUB.couleur;
+  const rgba = (hex, a) => { const v = parseInt(hex.replace('#', ''), 16); return 'rgba(' + (v >> 16 & 255) + ',' + (v >> 8 & 255) + ',' + (v & 255) + ',' + a + ')'; };
+  document.documentElement.style.setProperty('--acc', accent);
+  document.documentElement.style.setProperty('--accg', rgba(accent, .35));
+  if(classId) document.getElementById('portal').href = '../index.html#' + classId;
+
+  const app = document.getElementById('app');
+  const t = () => TX[lang];
+  const L = window.LabOutils;
+  const STEPS = [
+    { id: 'grille', fr: 'ouvre 5 cases dans La grille', en: 'open 5 squares in The grid' },
+    { id: 'etoile', fr: 'gagne une étoile dans Apprendre une table', en: 'earn a star in Learn a table' },
+    { id: 'mult',   fr: '8/10 à Multiplier', en: '8/10 in Multiply' },
+    { id: 'fam',    fr: '8/10 aux Familles', en: '8/10 in Fact families' },
+    { id: 'div',    fr: '8/10 à Diviser', en: '8/10 in Divide' },
+    { id: 'defi',   fr: '15 bonnes réponses au Défi avec les tables 2 à 9', en: '15 right answers in the Challenge with tables 2 to 9' }
+  ];
+  const award = id => { if(L) L.award('tables', STEPS, id, lang); };
+  const VOICE = '.lead, .tip, .astuce, .goal';
+  const shuffle = a => { for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const rnd = a => a[Math.floor(Math.random() * a.length)];
+  const ALL = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const X = '×';
+  const sign = () => DIV[lang];
+
+  /* ---------- chosen tables, stars, weak facts ---------- */
+  let sel = (() => {
+    try{ const s = JSON.parse(store.get('choix') || 'null'); if(Array.isArray(s)){ const v = s.map(Number).filter(x => ALL.includes(x)); if(v.length) return v.sort((a, b) => a - b); } }catch(e){}
+    return (PRESETS[levelId] || PRESETS.cm1).slice();
+  })();
+  const saveSel = () => { sel.sort((a, b) => a - b); store.set('choix', JSON.stringify(sel)); };
+  const sig = () => sel.join('.');
+  const starred = n => store.get('etoile-' + n) === '1';
+  const errs = (() => { try{ const o = JSON.parse(store.get('erreurs') || '{}'); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } })();
+  const fk = (a, b) => Math.min(a, b) + 'x' + Math.max(a, b);
+  function noteErr(a, b){ const k = fk(a, b); errs[k] = Math.min((errs[k] || 0) + 1, 3); store.set('erreurs', JSON.stringify(errs)); }
+  function noteOk(a, b){ const k = fk(a, b); if(errs[k]){ errs[k]--; if(!errs[k]) delete errs[k]; store.set('erreurs', JSON.stringify(errs)); } }
+
+  /* every fact of the chosen tables (×2 to ×10), each pair once */
+  function pool(){
+    const seen = new Set(), out = [];
+    sel.forEach(tb => { for(let k = 2; k <= 10; k++){ const key = fk(tb, k); if(!seen.has(key)){ seen.add(key); out.push([tb, k]); } } });
+    return out;
+  }
+  /* n facts, with up to 3 facts this student often misses */
+  function pickFacts(n){
+    const p = pool();
+    const weak = shuffle(p.filter(([a, b]) => errs[fk(a, b)])).slice(0, 3);
+    const wk = new Set(weak.map(([a, b]) => fk(a, b)));
+    const list = weak.concat(shuffle(p.filter(([a, b]) => !wk.has(fk(a, b))))).slice(0, n);
+    while(list.length < n) list.push(rnd(p));
+    return shuffle(list);
+  }
+
+  /* ---------- facts as text ---------- */
+  const mulEq = (a, b) => a + ' ' + X + ' ' + b + ' = ' + a * b;
+  const divEq = (p, d) => p + ' ' + sign() + ' ' + d + ' = ' + p / d;
+  function familyOf(a, b){
+    const p = a * b, out = [mulEq(a, b)];
+    if(a !== b) out.push(mulEq(b, a));
+    out.push(divEq(p, a)); if(a !== b) out.push(divEq(p, b));
+    return out;
+  }
+  function sayMath(s){
+    const w = t().say;
+    return s.replace(/×/g, ' ' + w.times + ' ').replace(/÷/g, ' ' + w.div + ' ').replace(/(\d)\s*:\s*(\d)/g, '$1 ' + w.div + ' $2')
+      .replace(/=/g, ' ' + w.eq + ' ').replace(/−/g, ' ' + w.minus + ' ').replace(/★/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  /* ---------- hints ---------- */
+  function hintMul(a, b){
+    if(a === 10 || b === 10) return t().hTen(a === 10 ? b : a);
+    const big = Math.max(a, b), small = Math.min(a, b);
+    if(small === 1) return t().hOne(big);
+    if(small === 2) return t().hDouble(big);
+    const seq = Array.from({ length: small - 1 }, (_, i) => big * (i + 1)).join(', ') + ', ?';
+    return t().hCount(big, small, seq);
+  }
+  function hintDiv(p, d){
+    if(d === 10) return t().hDivTen(p);
+    if(d === 2) return t().hHalf(p);
+    return t().hDiv(p, d, Array.from({ length: p / d }, (_, i) => d * (i + 1)).join(', '));
+  }
+
+  /* ---------- questions: parts of the equation, null = the box to fill ---------- */
+  function qMul([tb, k], keep){
+    const [a, b] = keep || Math.random() < .5 ? [tb, k] : [k, tb];
+    return { kind: 'mul', a, b, ans: a * b, parts: [a, X, b, '=', null], hint: hintMul(a, b) };
+  }
+  function qDiv([tb, k]){
+    const p = tb * k, d = Math.random() < .5 ? tb : k, q = p / d;
+    return { kind: 'div', a: d, b: q, ans: q, parts: [p, sign(), d, '=', null], hint: hintDiv(p, d) };
+  }
+  function qFam([tb, k]){
+    const p = tb * k, [a, b] = Math.random() < .5 ? [tb, k] : [k, tb], form = Math.floor(Math.random() * 4);
+    const parts = [[a, X, null, '=', p], [null, X, b, '=', p], [p, sign(), a, '=', null], [p, sign(), null, '=', b]][form];
+    const missB = form === 0 || form === 2;
+    return { kind: 'fam', a, b, ans: missB ? b : a, parts, tri: { p, a, b, miss: missB ? 'b' : 'a' }, hint: hintDiv(p, missB ? a : b) };
+  }
+  const full = q => q.parts.map(x => x === null ? q.ans : x).join(' ');
+
+  function eqHTML(parts){
+    return '<div class="eq">' + parts.map(x => x === null
+      ? '<input id="ans" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" aria-label="' + t().answer + '">'
+      : '<span>' + x + '</span>').join('') + '</div>';
+  }
+  function triSVG(tr){
+    const A = tr.miss === 'a' ? '?' : tr.a, B = tr.miss === 'b' ? '?' : tr.b;
+    const node = (x, y, v) => '<circle cx="' + x + '" cy="' + y + '" r="32"/><text x="' + x + '" y="' + y + '"' + (v === '?' ? ' class="miss"' : '') + '>' + v + '</text>';
+    return '<svg class="tri" viewBox="0 0 240 206" aria-hidden="true"><path class="ln" d="M120 40 L40 166 L200 166 Z"/>' +
+      node(120, 40, tr.p) + node(40, 166, A) + node(200, 166, B) + '<text class="op" x="120" y="184">' + X + '</text></svg>';
+  }
+
+  /* ---------- screens ---------- */
+  let screen = 'menu';
+  function show(name, html, keepScroll){
+    if(name !== 'defi' && D && D.timer){ clearInterval(D.timer); D.timer = null; }
+    screen = name; app.innerHTML = html;
+    if(L){ L.voice(app, VOICE, lang); app.querySelectorAll('.lab-say').forEach(b => { b.dataset.text = sayMath(b.dataset.text); }); }
+    document.getElementById('menuBtn').hidden = name === 'menu';
+    document.getElementById('portal').textContent = t().portal;
+    document.documentElement.lang = lang; document.title = t().title;
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    if(!keepScroll) window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; store.set('lang', lang); screen === 'grid' ? grid(true) : menu(); }));
+  document.getElementById('menuBtn').addEventListener('click', menu);
+
+  /* ---------- menu ---------- */
+  function menu(){
+    const rec = k => store.get('rec-' + k + '-' + sig());
+    const op = store.get('defi-op') || 'both';
+    const nStars = ALL.filter(starred).length;
+    const card = (go, em, ti, d, r) => '<button type="button" class="card" data-go="' + go + '"><span class="em">' + em + '</span><span class="t">' + ti + '</span><span class="d">' + d + '</span>' + (r ? '<span class="rec">' + r + '</span>' : '') + '</button>';
+    show('menu', '<h1>' + t().title + '</h1><p class="lead">' + t().lead + '</p>' + (L ? L.badge('tables', STEPS, lang) : '') +
+      '<h3>' + t().understand + '</h3><div class="cards">' +
+        card('grid', '🔍', t().grid, t().gridD) +
+        card('learn', '📖', t().learn, t().learnD, nStars ? t().stars(nStars) : '') +
+      '</div><h3>' + t().practice + '</h3>' +
+      '<div class="selbox"><span class="lbl" id="selLbl">' + t().yours + '</span><div class="chips" role="group" aria-labelledby="selLbl">' +
+        ALL.map(n => '<button type="button" class="chip" data-t="' + n + '" aria-pressed="' + sel.includes(n) + '">' + n + (starred(n) ? '<span class="s">★</span>' : '') + '</button>').join('') +
+        '<button type="button" class="chip all" id="allT" aria-pressed="' + (sel.length === ALL.length) + '">' + t().all + '</button>' +
+      '</div>' + (nStars ? '<p class="note">' + t().starNote + '</p>' : '') + '</div>' +
+      '<div class="cards">' +
+        card('mul', '✖️', t().mult, t().multD, rec('mul') ? t().record(rec('mul') + '/10') : '') +
+        card('fam', '🔺', t().fam, t().famD, rec('fam') ? t().record(rec('fam') + '/10') : '') +
+        card('div', '➗', t().div, t().divD, rec('div') ? t().record(rec('div') + '/10') : '') +
+        card('defi', '⏱️', t().defi, t().defiD, rec('defi-' + op) ? t().record(rec('defi-' + op)) : '') +
+      '</div>');
+    app.querySelectorAll('.chip[data-t]').forEach(b => b.addEventListener('click', () => {
+      const n = Number(b.dataset.t);
+      if(sel.includes(n)){ if(sel.length > 1) sel = sel.filter(x => x !== n); } else sel.push(n);
+      saveSel(); menu(); app.querySelector('.chip[data-t="' + n + '"]').focus();
+    }));
+    document.getElementById('allT').addEventListener('click', () => { sel = ALL.slice(); saveSel(); menu(); document.getElementById('allT').focus(); });
+    app.querySelector('[data-go="grid"]').addEventListener('click', () => grid());
+    app.querySelector('[data-go="learn"]').addEventListener('click', learnPick);
+    ['mul', 'fam', 'div'].forEach(k => app.querySelector('[data-go="' + k + '"]').addEventListener('click', () => startRound(k)));
+    app.querySelector('[data-go="defi"]').addEventListener('click', defiStart);
+  }
+
+  /* ---------- the grid ---------- */
+  const G = { a: 0, b: 0, row: 0, hidden: false, seen: new Set(), opened: new Set() };
+  function gridInfo(){
+    if(G.a){
+      const p = G.a * G.b;
+      return '<p class="big">' + mulEq(G.a, G.b) + '</p><p>' + t().rect(G.a, G.b) + '</p>' +
+        '<p class="fam"><b>' + t().famTitle + '</b><br>' + familyOf(G.a, G.b).join('<br>') + '</p><p>' + t().mirror(G.a, G.b, p) + '</p>';
+    }
+    if(G.row) return '<p class="big">' + t().tableOf(G.row) + '</p><p>' + t().tableIs(G.row) + '</p>';
+    return '<p>' + (G.hidden ? t().hiddenTip : t().pickCell) + '</p>';
+  }
+  function grid(keep, focusSel){
+    let h = '<p class="tip">' + t().tipGrid + '</p><div class="tools"><button type="button" class="pill" id="hideB">' + (G.hidden ? t().showAll : t().hide) + '</button></div>' +
+      '<div class="gridbox"><div class="grid"><span class="corner">' + X + '</span>';
+    for(let j = 1; j <= 10; j++) h += '<button type="button" class="gh' + (G.row === j ? ' on' : '') + '" data-h="' + j + '" aria-label="' + t().headLabel(j) + '">' + j + '</button>';
+    for(let i = 1; i <= 10; i++){
+      h += '<button type="button" class="gh' + (G.row === i ? ' on' : '') + '" data-h="' + i + '" aria-label="' + t().headLabel(i) + '">' + i + '</button>';
+      for(let j = 1; j <= 10; j++){
+        const cls = ['gc'];
+        if(G.a && i <= G.a && j <= G.b) cls.push('in');
+        if(G.row && (i === G.row || j === G.row)) cls.push('tab');
+        if(G.a === i && G.b === j) cls.push('sel'); else if(G.a && G.a === j && G.b === i) cls.push('mir');
+        const vis = !G.hidden || G.seen.has(i + 'x' + j);
+        h += '<button type="button" class="' + cls.join(' ') + '" data-i="' + i + '" data-j="' + j + '" aria-label="' + t().cellLabel(i, j, i * j, !vis) + '">' + (vis ? i * j : '') + '</button>';
+      }
+    }
+    h += '</div><div class="ginfo" aria-live="polite">' + gridInfo() + '</div></div>';
+    show('grid', h, keep);
+    app.querySelectorAll('.gc').forEach(b => b.addEventListener('click', () => {
+      G.a = Number(b.dataset.i); G.b = Number(b.dataset.j); G.row = 0;
+      G.seen.add(G.a + 'x' + G.b); G.opened.add(G.a + 'x' + G.b);
+      if(G.opened.size >= 5) award('grille');
+      grid(true); app.querySelector('.gc[data-i="' + G.a + '"][data-j="' + G.b + '"]').focus();
+    }));
+    app.querySelectorAll('.gh').forEach(b => b.addEventListener('click', () => {
+      const n = Number(b.dataset.h); G.row = G.row === n ? 0 : n; G.a = G.b = 0;
+      const isCol = [...b.parentNode.children].indexOf(b) <= 10;   // the first 10 headers are the top row
+      grid(true);
+      const both = app.querySelectorAll('.gh[data-h="' + n + '"]'); (isCol ? both[0] : both[1]).focus();
+    }));
+    document.getElementById('hideB').addEventListener('click', () => { G.hidden = !G.hidden; G.seen.clear(); G.a = G.b = G.row = 0; grid(true); document.getElementById('hideB').focus(); });
+  }
+
+  /* ---------- learn one table, in 4 steps ---------- */
+  let LT = 2;
+  function learnPick(){
+    show('learn0', '<h2>' + t().learn + '</h2><p class="lead">' + t().pick + '</p><div class="chips big">' +
+      ALL.map(n => '<button type="button" class="chip" data-t="' + n + '" aria-label="' + t().tableOf(n) + (starred(n) ? ' ★' : '') + '">' + n + (starred(n) ? '<span class="s">★</span>' : '') + '</button>').join('') +
+      '</div><p class="lead" style="margin-top:18px">' + t().starNote + '</p>');
+    app.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => learn1(Number(b.dataset.t))));
+  }
+  function stepsHTML(step){
+    return '<div class="steps">' + [1, 2, 3, 4].map(i => '<span class="st' + (i < step ? ' ok' : i === step ? ' cur' : '') + '" aria-hidden="true">' + i + '</span>').join('') +
+      '<span class="count">' + t().step(step) + ' · ' + t().sNames[step - 1] + '</span></div>';
+  }
+  const sayFact = (a, b) => a + ' ' + t().say.times + ' ' + b + ' ' + t().say.eq + ' ' + a * b;
+  function learn1(T){
+    LT = T;
+    const canSay = L && 'speechSynthesis' in window;
+    const rows = Array.from({ length: 10 }, (_, i) => i + 1).map(k => '<div class="tl"><span>' + T + ' ' + X + ' ' + k + ' = <b>' + T * k + '</b></span>' +
+      (canSay ? '<button type="button" class="lab-say" data-text="' + sayFact(T, k) + '" data-say-lang="' + lang + '" aria-label="' + (lang === 'en' ? 'Listen' : 'Écouter') + '">🔊</button>' : '') + '</div>').join('');
+    show('learn1', stepsHTML(1) + '<h2>' + t().tableOf(T) + '</h2><p class="tip">' + t().s1tip + '</p><div class="tablist">' + rows + '</div>' +
+      '<p class="astuce"><b>' + t().astuce + '</b> ' + ASTUCES[lang][T] + '</p>' +
+      '<div class="actions">' + (canSay ? '<button type="button" class="btn" id="all">' + t().listenAll + '</button>' : '') + '<button type="button" class="btn primary" id="go">' + t().ready + '</button></div>');
+    const all = document.getElementById('all');
+    if(all) all.addEventListener('click', () => L.speak(Array.from({ length: 10 }, (_, i) => sayFact(T, i + 1)).join('. '), lang));
+    document.getElementById('go').addEventListener('click', () => { if('speechSynthesis' in window) speechSynthesis.cancel(); learnFill(2); });
+  }
+  /* step 2: half the answers hidden; step 3: all of them */
+  function learnFill(step){
+    const T = LT;
+    const hide = step === 2 ? new Set(shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).slice(0, 5)) : new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    const rows = Array.from({ length: 10 }, (_, i) => i + 1).map(k => '<div class="tl"><span>' + T + ' ' + X + ' ' + k + ' = ' +
+      (hide.has(k) ? '<input data-a="' + T * k + '" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" aria-label="' + T + ' ' + t().say.times + ' ' + k + '">' : '<b>' + T * k + '</b>') + '</span></div>').join('');
+    show('learn' + step, stepsHTML(step) + '<h2>' + t().tableOf(T) + '</h2><p class="tip">' + (step === 2 ? t().s2tip : t().s3tip) + '</p><div class="tablist">' + rows + '</div>' +
+      '<div class="fb" id="fb" aria-live="polite"></div><div class="actions" id="acts"><button type="button" class="btn" id="peek">' + t().peekBtn + '</button></div>');
+    const inputs = [...app.querySelectorAll('.tl input')];
+    const finished = () => {
+      if(!inputs.every(i => i.classList.contains('ok') || i.classList.contains('peek'))) return;
+      const fb = document.getElementById('fb'); fb.className = 'fb ok'; fb.textContent = t().allGood;
+      document.getElementById('acts').innerHTML = '<button type="button" class="btn primary" id="go">' + t().cont + '</button>';
+      document.getElementById('go').addEventListener('click', () => step === 2 ? learnFill(3) : learn4());
+      document.getElementById('go').focus();
+    };
+    const nextOpen = from => { const rest = inputs.slice(inputs.indexOf(from) + 1).concat(inputs).find(i => !i.readOnly); if(rest) rest.focus(); };
+    inputs.forEach(inp => {
+      inp.addEventListener('input', () => {
+        inp.value = inp.value.replace(/\D/g, '');
+        const want = inp.dataset.a, ok = inp.value === want;
+        inp.classList.toggle('ok', ok); inp.classList.toggle('ko', !ok && inp.value.length >= want.length);
+        if(ok){ inp.readOnly = true; nextOpen(inp); finished(); }
+      });
+      inp.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); if(inp.value && inp.value !== inp.dataset.a) inp.classList.add('ko'); } });
+    });
+    document.getElementById('peek').addEventListener('click', () => {
+      const i = inputs.find(x => !x.readOnly); if(!i) return;
+      i.value = i.dataset.a; i.readOnly = true; i.classList.remove('ko'); i.classList.add('peek'); nextOpen(i); finished();
+    });
+    if(inputs[0]) inputs[0].focus();
+  }
+  function learn4(){
+    const list = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).map(k => qMul([LT, k]));
+    R = { mode: 'learn', list, i: 0, score: 0, res: [], main: 10, missed: [] };
+    ask();
+  }
+
+  /* ---------- 10 questions (multiply, families, divide, and step 4 of learning) ---------- */
+  let R = null;
+  function startRound(mode){
+    const make = mode === 'mul' ? f => qMul(f) : mode === 'div' ? qDiv : qFam;
+    R = { mode, list: pickFacts(10).map(make), i: 0, score: 0, res: [], main: 10, missed: [] };
+    ask();
+  }
+  function progress(){
+    return '<div class="top"><div class="dots">' + R.list.map((_, k) => '<span class="dot' + (k >= R.main ? ' rv' : '') +
+      (R.res[k] === true ? ' ok' : R.res[k] === false ? ' ko' : R.res[k] === 'meh' ? ' meh' : k === R.i ? ' cur' : '') + '"></span>').join('') +
+      '</div><span class="count">' + (R.i >= R.main ? t().review : t().q(R.i + 1, R.main)) + '</span></div>';
+  }
+  function ask(){
+    const q = R.list[R.i], isReview = R.i >= R.main;
+    let done = false, helped = false;
+    show(R.mode === 'learn' ? 'learn4' : 'quiz',
+      (R.mode === 'learn' ? stepsHTML(4) + (R.i === 0 ? '<p class="tip">' + t().s4tip + '</p>' : '') : '') + progress() +
+      '<div class="stage">' + (isReview ? '<p class="review">' + t().review + '</p>' : '') +
+      (q.kind === 'fam' ? '<p class="goal">' + t().famAsk + '</p>' + triSVG(q.tri) : '') + eqHTML(q.parts) +
+      '<div class="fb" id="fb" aria-live="polite"></div>' +
+      '<div class="btns" id="bt"><button type="button" class="btn primary" id="ck">' + t().check + '</button><button type="button" class="btn" id="hp">' + t().help + '</button></div></div>');
+    const ans = document.getElementById('ans'), fb = document.getElementById('fb');
+    ans.addEventListener('input', () => { ans.value = ans.value.replace(/\D/g, ''); });
+    const check = () => {
+      if(done){ nextQ(); return; }
+      const v = parseInt(ans.value, 10); if(isNaN(v)){ ans.focus(); return; }
+      done = true; ans.readOnly = true;
+      const ok = v === q.ans;
+      if(!isReview){ R.res[R.i] = ok ? (helped ? 'meh' : true) : false; if(ok && !helped) R.score++; }
+      else R.res[R.i] = ok ? true : false;
+      if(ok && !helped && !isReview) noteOk(q.a, q.b);   // a review right after seeing the answer doesn't count
+      if(!ok) noteErr(q.a, q.b);
+      if((!ok || helped) && !isReview){ R.missed.push(full(q)); R.list.push(Object.assign({}, q)); }
+      ans.classList.add(ok ? 'ok' : 'ko');
+      fb.className = 'fb ' + (ok ? 'ok' : 'ko');
+      const fam = '<span class="sub">' + familyOf(q.a, q.b).join(' · ') + '</span>';
+      fb.innerHTML = (ok ? (helped ? t().rightHelp : t().right) : t().wrong(full(q))) + (!ok || q.kind === 'fam' ? fam : '');
+      document.getElementById('bt').innerHTML = '<button type="button" class="btn primary" id="nx">' + t().next + '</button>';
+      document.getElementById('nx').addEventListener('click', nextQ);
+      document.getElementById('nx').focus();
+    };
+    document.getElementById('ck').addEventListener('click', check);
+    document.getElementById('hp').addEventListener('click', () => {
+      if(done) return; helped = true;
+      fb.className = 'fb hint'; fb.textContent = q.hint;
+      document.getElementById('hp').hidden = true; ans.focus();
+    });
+    ans.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); check(); } });
+    ans.focus();
+  }
+  function nextQ(){
+    R.i++;
+    if(R.i < R.list.length){ ask(); return; }
+    if(R.mode === 'learn'){ learnEnd(); return; }
+    if(R.score >= 8) award({ mul: 'mult', fam: 'fam', div: 'div' }[R.mode]);
+    finish({ key: 'rec-' + R.mode + '-' + sig(), score: R.score, total: 10, missed: R.missed, again: () => startRound(R.mode) });
+  }
+  function learnEnd(){
+    const T = LT, ok = R.score >= 9;
+    if(ok){ store.set('etoile-' + T, '1'); award('etoile'); }
+    show('learnEnd', stepsHTML(4) + '<div class="result"><div class="grade">' + R.score + '/10</div><p class="comment">' + (ok ? t().gotStar(T) : t().noStar) + '</p>' + missedHTML(R.missed) +
+      '<div class="actions">' + (ok ? '' : '<button type="button" class="btn primary" id="r4">' + t().retry4 + '</button>') +
+      '<button type="button" class="btn' + (ok ? ' primary' : '') + '" id="oth">' + t().other + '</button><button type="button" class="btn" id="back">' + t().menu + '</button></div></div>');
+    const r4 = document.getElementById('r4'); if(r4) r4.addEventListener('click', learn4);
+    document.getElementById('oth').addEventListener('click', learnPick);
+    document.getElementById('back').addEventListener('click', menu);
+    (r4 || document.getElementById('oth')).focus();
+  }
+
+  /* ---------- the 1-minute challenge ---------- */
+  let D = null;
+  function defiStart(){
+    let op = store.get('defi-op') || 'both';
+    const draw = () => {
+      const best = store.get('rec-defi-' + op + '-' + sig());
+      show('defi0', '<h2>' + t().defi + '</h2><p class="tip">' + t().defiTip + '</p><div class="stage">' +
+        '<p class="glabel">' + t().ops + '</p><div class="seg" role="group" aria-label="' + t().ops + '">' +
+        [['mul', t().opMul], ['div', t().opDiv], ['both', t().opBoth]].map(([k, l]) => '<button type="button" data-op="' + k + '" aria-pressed="' + (op === k) + '">' + l + '</button>').join('') +
+        '</div><p class="glabel" style="margin-top:14px">' + t().yours + ' : <b>' + sel.join(', ') + '</b></p>' + (best ? '<p class="count">' + t().record(best) + '</p>' : '') +
+        '<div class="actions"><button type="button" class="btn primary" id="go">' + t().go + '</button></div></div>');
+      app.querySelectorAll('[data-op]').forEach(b => b.addEventListener('click', () => { op = b.dataset.op; store.set('defi-op', op); draw(); app.querySelector('[data-op="' + op + '"]').focus(); }));
+      document.getElementById('go').addEventListener('click', () => defiRun(op));
+      document.getElementById('go').focus();
+    };
+    draw();
+  }
+  function defiRun(op){
+    const LEN = 60000;
+    D = { op, score: 0, missed: [], end: Date.now() + LEN, timer: null, last: '' };
+    const me = D;
+    show('defi', '<div class="timer"><div class="tbar" id="tbar"></div></div><div class="tline"><span>' + t().left + ' : <b id="tl">60</b> s</span><span>✔ <b id="ds">0</b></span></div>' +
+      '<div class="stage"><div id="dq"></div><div class="fb" id="fb" aria-live="polite"></div></div>');
+    const fb = document.getElementById('fb');
+    let wait = false;
+    const nextD = () => {
+      if(D !== me || screen !== 'defi') return;
+      wait = false;
+      let q, tries = 0;
+      do{ const f = rnd(pool()); const kind = op === 'both' ? (Math.random() < .5 ? 'mul' : 'div') : op; q = kind === 'mul' ? qMul(f) : qDiv(f); tries++; } while(full(q) === me.last && tries < 10);
+      me.last = full(q);
+      document.getElementById('dq').innerHTML = eqHTML(q.parts);
+      const ans = document.getElementById('ans'); ans.focus();
+      ans.addEventListener('input', () => { ans.value = ans.value.replace(/\D/g, ''); });
+      ans.addEventListener('keydown', e => {
+        if(e.key !== 'Enter') return; e.preventDefault();
+        if(wait || D !== me) return;
+        const v = parseInt(ans.value, 10); if(isNaN(v)) return;
+        if(v === q.ans){
+          me.score++; noteOk(q.a, q.b); document.getElementById('ds').textContent = me.score;
+          fb.className = 'fb ok'; fb.textContent = '✔'; nextD();
+        } else {
+          noteErr(q.a, q.b); me.missed.push(full(q)); wait = true; ans.readOnly = true; ans.classList.add('ko');
+          fb.className = 'fb ko'; fb.textContent = full(q);
+          setTimeout(nextD, 1400);
+        }
+      });
+    };
+    me.timer = setInterval(() => {
+      if(D !== me) return;
+      const left = Math.max(0, me.end - Date.now());
+      const bar = document.getElementById('tbar'), tl = document.getElementById('tl');
+      if(bar) bar.style.width = (left / LEN * 100) + '%';
+      if(tl) tl.textContent = Math.ceil(left / 1000);
+      if(left <= 0){
+        clearInterval(me.timer); me.timer = null;
+        if(me.score >= 15 && [2, 3, 4, 5, 6, 7, 8, 9].every(x => sel.includes(x))) award('defi');
+        finish({ key: 'rec-defi-' + op + '-' + sig(), score: me.score, total: 0, missed: me.missed, again: () => defiRun(op), defi: true });
+      }
+    }, 200);
+    nextD();
+  }
+
+  /* ---------- results ---------- */
+  function missedHTML(list){
+    const u = [...new Set(list)];
+    return u.length ? '<div class="missed"><p>' + t().toReview + '</p><ul>' + u.map(x => '<li>' + x + '</li>').join('') + '</ul></div>' : '';
+  }
+  function finish(o){
+    const best = Number(store.get(o.key) || 0), isNew = o.score > best;
+    if(isNew) store.set(o.key, o.score);
+    show('end', '<div class="result">' + (o.defi ? '<p class="comment">' + t().timeUp + '</p>' : '') +
+      '<div class="grade">' + (o.defi ? o.score : o.score + '/' + o.total) + '</div>' +
+      '<p class="comment">' + (o.defi ? t().goods(o.score) : t().comment(o.score / o.total)) + '</p>' +
+      (isNew && best ? '<span class="newrec">' + t().newRec + '</span>' : '') + missedHTML(o.missed) +
+      '<div class="actions"><button type="button" class="btn primary" id="again">' + t().again + '</button><button type="button" class="btn" id="back">' + t().menu + '</button></div></div>');
+    document.getElementById('again').addEventListener('click', o.again);
+    document.getElementById('back').addEventListener('click', menu);
+    document.getElementById('again').focus();
+  }
+
+  menu();
+})();
+</script>
+</body>
+</html>

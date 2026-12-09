@@ -136,6 +136,8 @@ const LIENS = [
     lien: "jeux/raccourcis-clavier.html", pour: ["tous", "club"] },
   { section: "exercices", titre: "Les cartes binaires", texte: "Compter comme un ordinateur", titreEn: "Binary cards", texteEn: "Count like a computer", icone: "🃏",
     lien: "jeux/cartes-binaires.html", pour: ["ce2", "cm1", "cm2", "club"] },
+  { section: "exercices", titre: "Les tables", texte: "Multiplier et diviser", titreEn: "Times tables", texteEn: "Multiply and divide", icone: "✖️",
+    lien: "jeux/les-tables.html", pour: ["tous", "club"] },
   { section: "exercices", titre: "Le pixel art", texte: "Dessiner avec des codes", titreEn: "Pixel art", texteEn: "Draw with codes", icone: "🎨",
     lien: "jeux/pixel-art.html", pour: ["tous", "club"] },
   { section: "gestes", titre: "Enregistrer mon travail", texte: "Un dossier, une page, bien rangés", titreEn: "Saving my work", texteEn: "A folder, a page, saved properly", icone: "💾",
