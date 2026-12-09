@@ -66,6 +66,8 @@ const LIENS = [
     lien: "https://accounts.khanacademy.org/login?continue=https%3A%2F%2Fwww.khanacademy.org%2F", pour: ["tous"] },
   { section: "sites", groupe: "Maths et sciences", titre: "Calcul@TICE", texte: "S’entraîner au calcul mental", icone: "🧮",
     lien: "https://calculatice.ac-lille.fr/exercices/", pour: ["tous"], sauf: ["ce1-1", "ce2-1", "cm1-1", "cm2-1"] },
+  { section: "sites", groupe: "Maths et sciences", titre: "Logiciel éducatif : les tables", texte: "Les tables de multiplication en jeu", icone: "✖️",
+    lien: "https://www.logicieleducatif.fr/jeu/tables-de-multiplication", pour: ["tous"], sauf: ["ce1-1", "ce2-1", "cm1-1", "cm2-1"] },
   { section: "sites", groupe: "Maths et sciences", titre: "Hit the Button", texte: "Calcul mental en anglais", texteEn: "Quick-fire mental math", icone: "⚡",
     lien: "https://www.topmarks.co.uk/maths-games/hit-the-button", pour: ["ce1-1", "ce2-1", "cm1-1", "cm2-1"] },
   { section: "sites", groupe: "Maths et sciences", titre: "La course aux nombres", texte: "Le concours de calcul mental", icone: "🏁",
