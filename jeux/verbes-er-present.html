@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Les verbes en -er au présent</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../icones/icone-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+  --bg:#0B0918; --card:#15122B; --card2:#1D1940; --ink:#F1ECFF; --soft:#C9C1EC;
+  --acc:#FFD43B; --accg:rgba(255,212,59,.35); --good:#6FEA9E; --bad:#FF7A85; --rad:#4FE3E8;
+  --font:'Andika',Verdana,serif;
+  --magic:'Uncial Antiqua',Georgia,serif;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:20px;line-height:1.5;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+.floor{position:fixed;left:50%;top:20vh;width:980px;height:980px;margin-left:-490px;border-radius:50%;border:1px solid rgba(176,140,255,.12);pointer-events:none}
+.wrap{position:relative;max-width:1020px;margin:0 auto;padding:24px 16px 60px}
+
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-bottom:20px}
+.pill{font:inherit;font-weight:700;font-size:.95rem;color:var(--ink);background:transparent;border:1.5px solid rgba(241,236,255,.35);border-radius:999px;padding:8px 18px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.pill:hover{border-color:var(--ink)}
+
+h1{font-family:var(--magic);font-weight:400;font-size:clamp(32px,5.6vw,50px);line-height:1.1;margin:8px 0 6px;text-align:center;text-shadow:0 0 20px rgba(79,227,232,.4),0 0 40px rgba(176,140,255,.3)}
+.lead{text-align:center;color:var(--soft);margin:0 0 26px;font-size:1.1rem}
+h2{font-family:var(--magic);font-weight:400;font-size:30px;line-height:1.15;margin:0 0 14px;color:var(--acc)}
+
+/* the parts of a verb */
+.rad{color:var(--rad)}
+.end{color:var(--acc);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.cutoff{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:3px;opacity:.75}
+
+/* menu */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{font:inherit;text-align:left;color:var(--ink);background:var(--card);border:2px solid rgba(241,236,255,.14);border-radius:20px;padding:22px;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.card:hover,.card:focus-visible{border-color:var(--acc);box-shadow:0 0 24px var(--accg);transform:translateY(-2px)}
+.card.first{border-color:var(--acc)}
+.card .em{font-size:40px;line-height:1}
+.card .t{font-weight:700;font-size:1.3rem}
+.card .d{color:var(--soft);font-size:1rem}
+.card .rec{color:var(--acc);font-size:.95rem;font-weight:700}
+
+/* lesson */
+.steps{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.st{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(241,236,255,.25);font-weight:700}
+.st.cur{border-color:var(--acc);color:var(--acc)}
+.st.ok{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.count{color:var(--soft);font-size:.95rem}
+.lesson{background:var(--card);border:2px solid rgba(241,236,255,.14);border-radius:24px;padding:24px 22px}
+.lp{margin:0 0 14px;font-size:1.15rem}
+.note{background:var(--card2);border-radius:14px;padding:12px 16px;color:var(--soft);margin:14px 0 0}
+.note b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:8px 0 16px}
+.vchip{font:inherit;font-size:1.7rem;background:var(--card2);color:var(--ink);border:2px solid rgba(241,236,255,.2);border-radius:16px;padding:8px 18px;min-height:60px;display:inline-flex;flex-direction:column;align-items:center;line-height:1.25}
+button.vchip{cursor:pointer}
+button.vchip:hover{border-color:var(--acc)}
+.vchip small{font-size:.95rem;color:var(--soft)}
+.conj{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:center;gap:8px 18px;margin:8px auto 16px;font-size:1.7rem}
+.conj .pr{color:var(--soft);text-align:right}
+.conj .lab-say{margin-left:0}
+.memo{text-align:center;font-size:1.4rem;background:var(--card2);border-radius:16px;padding:12px 16px;margin:0 0 8px}
+.memo .end{margin:0 4px}
+.ear{display:inline-block;margin-left:8px;font-size:.8em;color:var(--soft)}
+.method{margin:0 0 16px;padding-left:1.4em;font-size:1.2rem}
+.method li{margin:0 0 8px}
+.lnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px}
+
+/* questions */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:16px;height:16px;border-radius:4px;border:2px solid rgba(241,236,255,.25)}
+.dot.rv{border-style:dashed}
+.dot.cur{border-color:var(--acc)}
+.dot.ok{background:var(--good);border-color:var(--good)}
+.dot.ko{background:var(--bad);border-color:var(--bad)}
+.dot.meh{background:#B08CFF;border-color:#B08CFF}
+.tip{background:var(--card2);border-radius:16px;padding:14px 18px;margin:0 0 18px;color:var(--soft)}
+.stage{background:var(--card);border:2px solid var(--acc);border-radius:24px;padding:24px 18px;box-shadow:0 0 30px var(--accg);text-align:center}
+.goal{font-size:1.15rem;color:var(--soft);margin:0 0 8px}
+.review{display:inline-block;background:var(--card2);color:var(--acc);border-radius:999px;padding:2px 16px;font-weight:700;margin:0 0 6px}
+.sent{font-size:clamp(26px,4.6vw,40px);line-height:1.5;margin:6px 0 4px}
+.sent .lab-say{vertical-align:middle}
+.slot{display:inline-block;min-width:2.2em;padding:0 .2em;border:3px dashed var(--acc);border-radius:12px;color:var(--acc);font-weight:400;line-height:1.2;text-align:center}
+.slot.wide{min-width:3.2em}
+.slot.ok{border-style:solid;border-color:var(--good);color:var(--good)}
+.slot.ko{border-style:solid;border-color:var(--bad);color:var(--bad)}
+.inf{color:var(--soft);font-size:.7em}
+.sent input,.trow input{font:inherit;font-size:inherit;color:#15122B;background:#F7F5FF;border:3px solid #9C93C9;border-radius:12px;padding:0 .2em;text-align:center}
+.sent input{width:6.5em}
+.sent input:focus,.trow input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--accg)}
+input.ok{border-color:var(--good)!important;background:#E3FBEA!important}
+input.ko{border-color:var(--bad)!important;background:#FFE5E8!important}
+input.peek{border-color:#B08CFF!important;background:#EFE8FF!important}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px}
+/* single endings shown alone stay at regular weight */
+.tile{font:inherit;font-weight:400;font-size:2rem;min-width:92px;min-height:72px;padding:4px 16px;border-radius:16px;border:2px solid rgba(241,236,255,.35);background:var(--card2);color:var(--ink);cursor:pointer}
+.tile.pr{font-size:1.4rem;min-width:120px}
+.tile:hover:not(:disabled){border-color:var(--acc)}
+.tile.ok{background:var(--good);border-color:var(--good);color:#0B0918}
+.tile.ko{background:var(--bad);border-color:var(--bad);color:#0B0918}
+.tile:disabled{cursor:default}
+.mini{display:inline-block;background:var(--card2);border-radius:12px;padding:8px 14px;margin-top:8px;font-weight:400;color:var(--ink)}
+.fb{min-height:3em;margin-top:14px;font-size:1.2rem;font-weight:700}
+.fb.ok{color:var(--good)}
+.fb.ko{color:var(--bad)}
+.fb.hint{color:var(--ink);font-weight:400}
+.fb .sub{display:block;font-weight:400;color:var(--ink);font-size:1.35rem;margin-top:6px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.btn{font:inherit;font-weight:700;font-size:1.05rem;border-radius:999px;padding:12px 24px;min-height:50px;cursor:pointer;border:2px solid var(--acc);background:transparent;color:var(--ink)}
+.btn.primary{background:var(--acc);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:default}
+
+/* the table */
+.ttable{display:grid;gap:10px;max-width:520px;margin:6px auto 0}
+.trow{display:grid;grid-template-columns:7.5em 1fr;align-items:center;gap:12px;background:var(--card2);border-radius:14px;padding:6px 14px;font-size:1.6rem;text-align:left}
+.trow .tp{color:var(--soft);text-align:right}
+.trow input{width:2.7em}
+
+/* results */
+.result{text-align:center}
+.grade{display:inline-block;font-family:var(--magic);font-size:72px;line-height:1;color:var(--acc);border:4px solid var(--acc);border-radius:50%;padding:22px 28px;margin:10px 0 14px;box-shadow:0 0 30px var(--accg)}
+.comment{font-family:var(--magic);font-size:2rem;margin:0 0 6px}
+.newrec{display:inline-block;background:var(--acc);color:var(--bg);font-weight:700;border-radius:999px;padding:4px 14px;margin:6px 0}
+.missed{margin:18px auto 0;max-width:640px;background:var(--card);border-radius:18px;padding:14px 18px}
+.missed p{margin:0 0 8px;color:var(--soft)}
+.missed ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.missed li{background:var(--card2);border-radius:10px;padding:6px 12px;font-size:1.25rem}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+@media (max-width:560px){ .conj{font-size:1.35rem;gap:6px 10px} .trow{grid-template-columns:5.6em 1fr;font-size:1.35rem} }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="floor" aria-hidden="true"></div>
+<div class="wrap">
+  <nav class="bar">
+    <a class="pill" id="portal" href="../index.html">‹ Portail</a>
+    <button type="button" class="pill" id="menuBtn" hidden>Menu</button>
+  </nav>
+  <main id="app"></main>
+</div>
+<script src="../liens.js"></script>
+<script src="outils.js"></script>
+<script>
+(function(){
+  /* ---------- the verbs (regular -er verbs only: no -ger, -cer, -yer, e→è) ---------- */
+  const VERBES = [
+    { inf: 'chanter', c: ['une chanson', 'très fort'] },
+    { inf: 'danser', c: ['sur la musique', 'dans la cour'] },
+    { inf: 'jouer', c: ['au ballon', 'aux cartes'] },
+    { inf: 'parler', c: ['au téléphone', 'tout bas'] },
+    { inf: 'marcher', c: ['dans la rue', 'dans la neige'] },
+    { inf: 'regarder', c: ['les oiseaux', 'un dessin animé'] },
+    { inf: 'aimer', c: ['les frites', 'le chocolat'] },
+    { inf: 'arriver', c: ['à l’école', 'en retard'] },
+    { inf: 'écouter', c: ['une histoire', 'la musique'] },
+    { inf: 'habiter', c: ['près de la mer', 'à Los Angeles'] },
+    { inf: 'sauter', c: ['très haut', 'dans les flaques'] },
+    { inf: 'dessiner', c: ['un dragon', 'une maison'] },
+    { inf: 'travailler', c: ['en classe', 'dans le jardin'] },
+    { inf: 'tomber', c: ['dans la neige', 'de vélo'] },
+    { inf: 'fermer', c: ['la porte', 'les yeux'] },
+    { inf: 'donner', c: ['un cadeau', 'du pain aux canards'] },
+    { inf: 'chercher', c: ['le trésor', 'une plume'] },
+    { inf: 'trouver', c: ['un trésor', 'la réponse'] },
+    { inf: 'laver', c: ['la voiture', 'le chien'] },
+    { inf: 'monter', c: ['l’escalier', 'sur la chaise'] },
+    { inf: 'porter', c: ['un gros sac', 'un chapeau'] },
+    { inf: 'crier', c: ['très fort', 'dans la cour'] },
+    { inf: 'ramasser', c: ['les feuilles', 'des coquillages'] },
+    { inf: 'grimper', c: ['à l’arbre', 'sur le toboggan'] },
+    { inf: 'raconter', c: ['une blague', 'une histoire'] },
+    { inf: 'inviter', c: ['les copains', 'la classe'] },
+    { inf: 'coller', c: ['des images', 'des gommettes'] },
+    { inf: 'couper', c: ['le gâteau', 'du papier'] },
+    { inf: 'gagner', c: ['la course', 'le match'] },
+    { inf: 'rouler', c: ['à vélo', 'très vite'] }
+  ];
+  const TERM = ['e', 'es', 'e', 'ons', 'ez', 'ent'];
+  const PRON = ['je', 'tu', 'il / elle / on', 'nous', 'vous', 'ils / elles'];
+  const SAY_PRON = ['je', 'tu', 'il', 'nous', 'vous', 'ils'];
+  const ENDINGS = ['e', 'es', 'ons', 'ez', 'ent'];
+  const PBTN = ['Je / J’', 'Tu', 'Il / Elle / On', 'Nous', 'Vous', 'Ils / Elles'];
+  /* subjects for il/elle/on and ils/elles: [text, pronoun it stands for] */
+  const SUBJ = {
+    2: [['Il'], ['Elle'], ['On'], ['Le chat', 'il'], ['Léa', 'elle'], ['Papa', 'il'], ['La maîtresse', 'elle'], ['Le robot', 'il']],
+    5: [['Ils'], ['Elles'], ['Les enfants', 'ils'], ['Mes copines', 'elles'], ['Les robots', 'ils']]
+  };
+  const STEPS = [
+    { id: 'lecon',   fr: 'lis toute la leçon' },
+    { id: 'term',    fr: '8/10 à La bonne terminaison' },
+    { id: 'pronom',  fr: '8/10 à Qui fait l’action ?' },
+    { id: 'tableau', fr: 'remplis 3 tableaux sans indice' },
+    { id: 'ecrire',  fr: '8/10 à J’écris le verbe' },
+    { id: 'parfait', fr: '10/10 à J’écris le verbe' }
+  ];
+
+  /* ---------- class colour from the portal link (#ce1-2) ---------- */
+  const m = location.hash.match(/^#((ce|cm)([12])(?:-([1-4]))?|club)$/i);
+  const classId = m ? m[1].toLowerCase() : '';
+  const levelId = m && m[2] ? (m[2] + m[3]).toLowerCase() : 'ce1';
+  let accent = '#FFD43B';
+  if(typeof NIVEAUX !== 'undefined'){ const nv = NIVEAUX.find(x => x.id === levelId); if(nv) accent = nv.couleur; }
+  const rgba = (hex, a) => { const v = parseInt(hex.replace('#', ''), 16); return 'rgba(' + (v >> 16 & 255) + ',' + (v >> 8 & 255) + ',' + (v & 255) + ',' + a + ')'; };
+  document.documentElement.style.setProperty('--acc', accent);
+  document.documentElement.style.setProperty('--accg', rgba(accent, .35));
+  if(classId) document.getElementById('portal').href = '../index.html#' + classId;
+
+  const app = document.getElementById('app');
+  const L = window.LabOutils;
+  const lang = 'fr';
+  const store = { get(k){ try{ return localStorage.getItem('verbes-er-' + k); }catch(e){ return null; } }, set(k, v){ try{ localStorage.setItem('verbes-er-' + k, v); }catch(e){} } };
+  const award = id => { if(L) L.award('verbes-er', STEPS, id, lang); };
+  const VOICE = '.lead, .tip, .goal, .lp';
+  const canSay = !!(L && 'speechSynthesis' in window);
+  const shuffle = a => { for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const rnd = a => a[Math.floor(Math.random() * a.length)];
+  const say = (text, label) => canSay ? '<button type="button" class="lab-say" data-text="' + text + '" data-say-lang="fr" aria-label="Écouter ' + (label || text) + '">🔊</button>' : '';
+
+  /* ---------- verb helpers ---------- */
+  const V = inf => VERBES.find(v => v.inf === inf);
+  const stem = v => v.inf.slice(0, -2);
+  const vowel = v => /^[aeiouyéèêh]/.test(v.inf);
+  const form = (v, p) => stem(v) + TERM[p];
+  const noAccent = v => !/[éèêàùâîôûç]/.test(v.inf);
+  const je = (v, cap) => vowel(v) ? (cap ? 'J’' : 'j’') : (cap ? 'Je' : 'je');
+  const pronFor = (v, p) => p === 0 ? je(v) : PRON[p];          // for tables
+  const sayForm = (v, p) => (p === 0 ? je(v) : SAY_PRON[p]) + (p === 0 && vowel(v) ? '' : ' ') + form(v, p);
+  const verbHTML = (v, p) => '<span class="rad">' + stem(v) + '</span><span class="end">' + TERM[p] + '</span>';
+
+  function subject(p, v, nouns){
+    if(p === 0) return { t: je(v, true), elide: vowel(v) };
+    if(p === 1) return { t: 'Tu' }; if(p === 3) return { t: 'Nous' }; if(p === 4) return { t: 'Vous' };
+    const named = SUBJ[p].filter(s => s[1]), plain = SUBJ[p].filter(s => !s[1]);
+    const s = nouns && Math.random() < .4 ? rnd(named) : rnd(plain);
+    return { t: s[0], pr: s[1] };
+  }
+  const subjHTML = s => s.t + (s.elide ? '' : ' ');
+  /* who the subject is, as a pupil would say it: "tu", "le chat (= il)" */
+  function who(q){
+    if(q.s.pr) return q.s.t.toLowerCase() + ' (= ' + q.s.pr + ')';
+    return q.p === 0 ? 'je' : q.s.t.toLowerCase();
+  }
+  const doneHTML = q => subjHTML(q.s) + verbHTML(q.v, q.p) + ' ' + q.c + '.';
+  function persons(n){ const a = shuffle([0, 1, 2, 3, 4, 5]); while(a.length < n) a.push(Math.floor(Math.random() * 6)); return shuffle(a.slice(0, n)); }
+  function verbsFor(n, typing){ const pool = typing ? VERBES.filter(noAccent) : VERBES; let out = shuffle(pool.slice()); while(out.length < n) out = out.concat(shuffle(pool.slice())); return out.slice(0, n); }
+  function makeQ(v, p, nouns){ return { v, p, s: subject(p, v, nouns), c: rnd(v.c) }; }
+  const MINI = '<span class="mini">je <b>-e</b> · tu <b>-es</b> · il / elle / on <b>-e</b> · nous <b>-ons</b> · vous <b>-ez</b> · ils / elles <b>-ent</b></span>';
+
+  /* ---------- screens ---------- */
+  let screen = 'menu';
+  function show(name, html){
+    screen = name; app.innerHTML = html;
+    if(L) L.voice(app, VOICE, lang);
+    document.getElementById('menuBtn').hidden = name === 'menu';
+    window.scrollTo(0, 0);
+  }
+  document.getElementById('menuBtn').addEventListener('click', menu);
+
+  function menu(){
+    const rec = k => store.get('rec-' + k);
+    const read = store.get('lecon') === '1';
+    const card = (go, em, ti, d, r, first) => '<button type="button" class="card' + (first ? ' first' : '') + '" data-go="' + go + '"><span class="em">' + em + '</span><span class="t">' + ti + '</span><span class="d">' + d + '</span>' + (r ? '<span class="rec">' + r + '</span>' : '') + '</button>';
+    show('menu', '<h1>Les verbes en -er au présent</h1><p class="lead">' + (read ? 'Entraîne-toi à écrire les bonnes terminaisons !' : 'Commence par la leçon, puis entraîne-toi !') + '</p>' +
+      (L ? L.badge('verbes-er', STEPS, lang) : '') +
+      '<div class="cards">' +
+        card('lecon', '📖', 'La leçon', 'Le radical, les terminaisons et les lettres muettes.', read ? '✓ Leçon lue' : '', !read) +
+        card('term', '🎯', 'La bonne terminaison', 'Choisis la fin du verbe.', rec('term') ? 'Record : ' + rec('term') + '/10' : '') +
+        card('pronom', '🙋', 'Qui fait l’action ?', 'Trouve le pronom grâce à la terminaison.', rec('pronom') ? 'Record : ' + rec('pronom') + '/10' : '') +
+        card('tableau', '📋', 'Le tableau', 'Complète la conjugaison de 3 verbes.', store.get('tableaux') ? 'Tableaux réussis : ' + store.get('tableaux') : '') +
+        card('ecrire', '✍️', 'J’écris le verbe', 'Écris tout le verbe au clavier.', rec('ecrire') ? 'Record : ' + rec('ecrire') + '/10' : '') +
+      '</div>');
+    app.querySelector('[data-go="lecon"]').addEventListener('click', () => lesson(0));
+    ['term', 'pronom', 'ecrire'].forEach(k => app.querySelector('[data-go="' + k + '"]').addEventListener('click', () => startRound(k)));
+    app.querySelector('[data-go="tableau"]').addEventListener('click', startTableau);
+  }
+
+  /* ---------- the lesson, in 6 steps ---------- */
+  let shownVerb = 0;
+  const LESSON_VERBS = ['chanter', 'jouer', 'aimer', 'regarder', 'danser', 'écouter'];
+  function conjTable(v){
+    return '<div class="conj">' + [0, 1, 2, 3, 4, 5].map(p => '<span class="pr">' + pronFor(v, p) + '</span><span>' + verbHTML(v, p) + '</span><span>' + say(sayForm(v, p)) + '</span>').join('') + '</div>';
+  }
+  const LESSON = [
+    { title: 'Les verbes en -er', body: () =>
+      '<p class="lp">Un verbe dit ce que l’on fait : chanter, jouer, danser…</p>' +
+      '<p class="lp">Quand il n’est pas conjugué, le verbe est à l’infinitif. Beaucoup de verbes finissent par -er : ce sont les verbes du 1er groupe.</p>' +
+      '<div class="chips">' + ['chanter', 'jouer', 'danser', 'regarder', 'aimer', 'dessiner'].map(i => '<span class="vchip">' + i.slice(0, -2) + '<span class="end">er</span></span>').join('') + '</div>' +
+      '<p class="note"><b>Attention :</b> aller finit par -er, mais il n’est pas du 1er groupe. Il se conjugue autrement !</p>' },
+    { title: 'Le radical et la terminaison', body: () =>
+      '<p class="lp">Un verbe a deux parties : le radical, c’est le début du verbe, il ne change pas. La terminaison, c’est la fin du verbe, elle change.</p>' +
+      '<p class="lp">✂️ Clique sur chaque verbe pour couper le -er et trouver son radical.</p>' +
+      '<div class="chips">' + ['chanter', 'jouer', 'danser', 'regarder'].map(i => '<button type="button" class="vchip" data-cut="' + i + '" aria-label="Couper ' + i + '">' + i + '</button>').join('') + '</div>',
+      bind(){
+        app.querySelectorAll('[data-cut]').forEach(b => b.addEventListener('click', () => {
+          const i = b.dataset.cut;
+          b.innerHTML = '<span><span class="rad">' + i.slice(0, -2) + '</span><span class="cutoff">er</span></span><small>radical : ' + i.slice(0, -2) + '</small>';
+          b.disabled = true;
+        }));
+      } },
+    { title: 'Les terminaisons du présent', body: () => {
+      const v = V(LESSON_VERBS[shownVerb]);
+      return '<p class="lp">Au présent, on garde le radical et on ajoute une terminaison. La terminaison dépend du pronom.</p>' +
+        conjTable(v) +
+        '<p class="memo">La chanson des terminaisons :<br>' + TERM.map(e => '<span class="end">' + e + '</span>').join(' ') + ' ' + say('e. e, s. e. o, n, s. e, z. e, n, t.', 'les terminaisons') + '</p>' +
+        '<div class="btns">' + (canSay ? '<button type="button" class="btn" id="hearAll">🔊 Écouter tout le verbe</button>' : '') + '<button type="button" class="btn" id="nextVerb">Un autre verbe</button></div>';
+    }, bind(){
+      const v = V(LESSON_VERBS[shownVerb]);
+      const h = document.getElementById('hearAll');
+      if(h) h.addEventListener('click', () => L.speak([0, 1, 2, 3, 4, 5].map(p => sayForm(v, p)).join('. '), 'fr'));
+      document.getElementById('nextVerb').addEventListener('click', () => { shownVerb = (shownVerb + 1) % LESSON_VERBS.length; lesson(2); });
+    } },
+    { title: 'Chut ! Des lettres muettes', body: () => {
+      const v = V('chanter');
+      return '<p class="lp">Écoute bien : je chante, tu chantes, il chante, ils chantent. On entend la même chose !</p>' +
+        '<div class="conj">' + [0, 1, 2, 5].map(p => '<span class="pr">' + pronFor(v, p) + '</span><span>' + verbHTML(v, p) + '<span class="ear" aria-hidden="true">👂 chant</span></span><span>' + say(sayForm(v, p)) + '</span>').join('') + '</div>' +
+        '<p class="lp">Les terminaisons -e, -es et -ent ne s’entendent pas. C’est le pronom qui te dit quelle terminaison écrire.</p>' +
+        '<p class="lp">Avec nous et vous, on entend la terminaison : nous chantons, vous chantez.</p>';
+    } },
+    { title: 'Je devient j’', body: () => {
+      const ex = ['aimer', 'arriver', 'écouter', 'habiter'].map(V);
+      return '<p class="lp">Quand le verbe commence par a, e, i, o, u ou h, je devient j’.</p>' +
+        '<div class="conj">' + ex.map(v => '<span class="pr">j’</span><span>' + verbHTML(v, 0) + '</span><span>' + say(sayForm(v, 0)) + '</span>').join('') + '</div>' +
+        '<p class="lp">Mais on écrit : je chante, je joue, je danse.</p>';
+    } },
+    { title: 'Je retiens', body: () =>
+      '<p class="lp">Pour conjuguer un verbe en -er au présent :</p>' +
+      '<ol class="method"><li>J’enlève -er pour trouver le radical : chanter → <span class="rad">chant</span>.</li><li>J’ajoute la terminaison qui va avec le pronom.</li></ol>' +
+      '<div class="conj">' + [0, 1, 2, 3, 4, 5].map(p => '<span class="pr">' + PRON[p] + '</span><span><span class="end">-' + TERM[p] + '</span></span><span></span>').join('') + '</div>' }
+  ];
+  function lesson(i){
+    const S = LESSON[i];
+    show('lecon', '<div class="steps">' + LESSON.map((_, k) => '<span class="st' + (k < i ? ' ok' : k === i ? ' cur' : '') + '" aria-hidden="true">' + (k + 1) + '</span>').join('') +
+      '<span class="count">Étape ' + (i + 1) + ' sur ' + LESSON.length + '</span></div>' +
+      '<div class="lesson"><h2>' + S.title + '</h2>' + S.body() + '</div>' +
+      '<div class="lnav">' + (i > 0 ? '<button type="button" class="btn" id="prev">‹ Retour</button>' : '<span></span>') +
+      (i < LESSON.length - 1 ? '<button type="button" class="btn primary" id="next">Suivant ›</button>' : '<button type="button" class="btn primary" id="done">J’ai fini la leçon !</button>') + '</div>');
+    if(S.bind) S.bind();
+    const prev = document.getElementById('prev'), next = document.getElementById('next'), done = document.getElementById('done');
+    if(prev) prev.addEventListener('click', () => lesson(i - 1));
+    if(next) next.addEventListener('click', () => lesson(i + 1));
+    if(done) done.addEventListener('click', () => { store.set('lecon', '1'); award('lecon'); menu(); });
+  }
+
+  /* ---------- 10 questions: choose the ending, find the pronoun, write the verb ---------- */
+  let R = null;
+  function startRound(mode){
+    const ps = persons(10), vs = verbsFor(10, mode === 'ecrire');
+    R = { mode, list: vs.map((v, k) => makeQ(v, ps[k], mode !== 'pronom')), i: 0, score: 0, res: [], main: 10, missed: [] };
+    ask();
+  }
+  function progress(){
+    return '<div class="top"><div class="dots">' + R.list.map((_, k) => '<span class="dot' + (k >= R.main ? ' rv' : '') +
+      (R.res[k] === true ? ' ok' : R.res[k] === false ? ' ko' : R.res[k] === 'meh' ? ' meh' : k === R.i ? ' cur' : '') + '"></span>').join('') +
+      '</div><span class="count">' + (R.i >= R.main ? 'On revoit' : 'Question ' + (R.i + 1) + ' sur ' + R.main) + '</span></div>';
+  }
+  const GOALS = {
+    term: 'Choisis la bonne terminaison :',
+    pronom: 'Qui fait l’action ? Regarde la terminaison du verbe.',
+    ecrire: 'Écris le verbe au présent, puis appuie sur Entrée :'
+  };
+  function ask(){
+    const q = R.list[R.i], isReview = R.i >= R.main;
+    let done = false, helped = false, sent, controls;
+    if(R.mode === 'term'){
+      sent = subjHTML(q.s) + '<span class="rad">' + stem(q.v) + '</span><span class="slot" id="slot">?</span> ' + q.c + '. <span class="inf">(' + q.v.inf + ')</span>';
+      controls = '<div class="tiles">' + ENDINGS.map(e => '<button type="button" class="tile" data-e="' + e + '">' + e + '</button>').join('') + '</div>';
+    } else if(R.mode === 'pronom'){
+      sent = '<span class="slot wide" id="slot">?</span> ' + form(q.v, q.p) + ' ' + q.c + '.';
+      controls = '<div class="tiles">' + PBTN.map((l, k) => '<button type="button" class="tile pr" data-p="' + k + '">' + l + '</button>').join('') + '</div>';
+    } else {
+      sent = subjHTML(q.s) + '<input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Le verbe ' + q.v.inf + ' conjugué"> <span class="inf">(' + q.v.inf + ')</span> ' + q.c + '.';
+      controls = '<div class="btns"><button type="button" class="btn primary" id="ck">Vérifier</button></div>';
+    }
+    show('quiz', progress() + '<div class="stage">' + (isReview ? '<p class="review">On revoit</p>' : '') +
+      '<p class="goal">' + GOALS[R.mode] + '</p><p class="sent">' + sent + '</p>' + controls +
+      '<div class="fb" id="fb" aria-live="polite"></div>' +
+      '<div class="btns" id="bt"><button type="button" class="btn" id="hp">Indice</button></div></div>');
+    const fb = document.getElementById('fb'), slot = document.getElementById('slot'), ans = document.getElementById('ans');
+
+    const answered = (ok, msg, extra) => {
+      done = true;
+      if(!isReview){ R.res[R.i] = ok ? (helped ? 'meh' : true) : false; if(ok && !helped) R.score++; }
+      else R.res[R.i] = ok;
+      if((!ok || helped) && !isReview){ R.missed.push(doneHTML(R.mode === 'pronom' ? Object.assign({}, q, { s: subject(q.p, q.v, false) }) : q)); R.list.push(Object.assign({}, q)); }
+      fb.className = 'fb ' + (ok ? 'ok' : 'ko');
+      fb.innerHTML = msg + '<span class="sub">' + extra + '</span>';
+      document.getElementById('bt').innerHTML = '<button type="button" class="btn primary" id="nx">Suivant</button>';
+      document.getElementById('nx').addEventListener('click', nextQ);
+      document.getElementById('nx').focus();
+    };
+    const silent = p => p === 5 ? ' On ne l’entend pas, mais on l’écrit !' : '';
+
+    if(R.mode === 'term'){
+      app.querySelectorAll('.tile').forEach(b => b.addEventListener('click', () => {
+        if(done) return;
+        const e = b.dataset.e, ok = e === TERM[q.p];
+        app.querySelectorAll('.tile').forEach(x => { x.disabled = true; if(x.dataset.e === TERM[q.p]) x.classList.add('ok'); });
+        if(!ok) b.classList.add('ko');
+        slot.textContent = TERM[q.p]; slot.classList.add('ok');   // the blank always shows the right answer
+        const rule = 'Avec ' + who(q) + ', la terminaison est -' + TERM[q.p] + '.';
+        answered(ok, ok ? (helped ? 'C’est juste, avec un indice. ' : 'Bravo ! ') + rule : 'Pas tout à fait. ' + rule + silent(q.p), doneHTML(q));
+      }));
+    } else if(R.mode === 'pronom'){
+      const okSet = TERM[q.p] === 'e' ? [0, 2] : [q.p];
+      const rule = TERM[q.p] === 'e' ? 'Avec -e, c’est je ou il / elle / on.' : '-' + TERM[q.p] + ' va avec ' + PRON[q.p] + '.';
+      app.querySelectorAll('.tile').forEach(b => b.addEventListener('click', () => {
+        if(done) return;
+        const k = Number(b.dataset.p), ok = okSet.includes(k);
+        app.querySelectorAll('.tile').forEach(x => { x.disabled = true; if(okSet.includes(Number(x.dataset.p))) x.classList.add('ok'); });
+        if(!ok) b.classList.add('ko');
+        // show the sentence with the pronoun the pupil chose (if right) or the expected one
+        const shownP = ok ? k : q.p;
+        const s = shownP === 0 ? { t: je(q.v, true), elide: vowel(q.v) } : { t: ['', 'Tu', 'Il', 'Nous', 'Vous', 'Ils'][shownP] };
+        const shown = Object.assign({}, q, { s });
+        slot.textContent = s.t; slot.classList.add('ok');
+        answered(ok, ok ? (helped ? 'C’est juste, avec un indice. ' : 'Oui ! ') + rule : 'Non. ' + rule, doneHTML(shown));
+      }));
+    } else {
+      const norm = s => s.trim().toLowerCase().replace(/[.!?]+$/, '').replace(/\s+/g, ' ').replace(/^(je |j’|j'|tu |il |elle |on |nous |vous |ils |elles )/, '').trim();
+      const check = () => {
+        if(done){ nextQ(); return; }
+        const typed = norm(ans.value); if(!typed){ ans.focus(); return; }
+        const want = form(q.v, q.p), ok = typed === want;
+        ans.readOnly = true; ans.classList.add(ok ? 'ok' : 'ko');
+        let msg;
+        if(ok) msg = (helped ? 'C’est juste, avec un indice. ' : 'Bravo ! ') + 'Avec ' + who(q) + ', on écrit -' + TERM[q.p] + '.';
+        else if(typed === q.v.inf) msg = 'Tu as écrit l’infinitif. Enlève -er et ajoute la terminaison qui va avec ' + who(q) + ' : -' + TERM[q.p] + '.';
+        else if(typed.startsWith(stem(q.v))) msg = 'Le radical « ' + stem(q.v) + ' » est juste ! Avec ' + who(q) + ', la terminaison est -' + TERM[q.p] + '.' + silent(q.p);
+        else msg = 'Pas tout à fait. On enlève -er : « ' + stem(q.v) + ' », puis on ajoute -' + TERM[q.p] + '.';
+        answered(ok, msg, doneHTML(q));
+      };
+      document.getElementById('ck').addEventListener('click', check);
+      ans.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); check(); } });
+      ans.focus();
+    }
+    document.getElementById('hp').addEventListener('click', () => {
+      if(done) return; helped = true;
+      fb.className = 'fb hint'; fb.innerHTML = 'Les terminaisons du présent :<br>' + MINI;
+      document.getElementById('hp').hidden = true;
+      if(ans) ans.focus();
+    });
+  }
+  function nextQ(){
+    R.i++;
+    if(R.i < R.list.length){ ask(); return; }
+    if(R.score >= 8) award(R.mode);
+    if(R.mode === 'ecrire' && R.score === 10) award('parfait');
+    finish({ key: 'rec-' + R.mode, score: R.score, total: 10, missed: R.missed, again: () => startRound(R.mode) });
+  }
+
+  /* ---------- the table: type the endings of 3 verbs ---------- */
+  let T = null;
+  function startTableau(){ T = { verbs: verbsFor(3, true), i: 0, helped: false }; tableau(); }
+  function tableau(){
+    const v = T.verbs[T.i];
+    const rows = [0, 1, 2, 3, 4, 5].map(p => '<div class="trow"><span class="tp">' + pronFor(v, p) + '</span><span><span class="rad">' + stem(v) + '</span><input data-a="' + TERM[p] + '" maxlength="3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminaison avec ' + SAY_PRON[p] + '"></span></div>').join('');
+    show('tableau', '<div class="top"><span class="count">Verbe ' + (T.i + 1) + ' sur ' + T.verbs.length + '</span></div>' +
+      '<div class="stage"><p class="goal">Écris les terminaisons du verbe <b>' + v.inf + '</b> au présent :</p>' +
+      '<div class="ttable">' + rows + '</div><div class="fb" id="fb" aria-live="polite"></div>' +
+      '<div class="btns" id="acts"><button type="button" class="btn" id="peek">Indice</button></div></div>');
+    const inputs = [...app.querySelectorAll('.trow input')];
+    const nextOpen = from => { const rest = inputs.slice(inputs.indexOf(from) + 1).concat(inputs).find(i => !i.readOnly); if(rest) rest.focus(); };
+    const finished = () => {
+      if(!inputs.every(i => i.readOnly)) return;
+      const fb = document.getElementById('fb'); fb.className = 'fb ok';
+      fb.textContent = 'Bravo ! Tu as conjugué le verbe ' + v.inf + '.';
+      const last = T.i === T.verbs.length - 1;
+      document.getElementById('acts').innerHTML = (canSay ? '<button type="button" class="btn" id="hear">🔊 Écouter</button>' : '') +
+        '<button type="button" class="btn primary" id="go">' + (last ? 'Terminer' : 'Verbe suivant') + '</button>';
+      const h = document.getElementById('hear');
+      if(h) h.addEventListener('click', () => L.speak([0, 1, 2, 3, 4, 5].map(p => sayForm(v, p)).join('. '), 'fr'));
+      document.getElementById('go').addEventListener('click', () => { if(last) tableauEnd(); else { T.i++; tableau(); } });
+      document.getElementById('go').focus();
+    };
+    inputs.forEach(inp => {
+      inp.addEventListener('input', () => {
+        inp.value = inp.value.toLowerCase().replace(/[^a-z]/g, '');
+        const want = inp.dataset.a, ok = inp.value === want;
+        inp.classList.toggle('ok', ok); inp.classList.toggle('ko', !ok && inp.value.length >= want.length);
+        if(ok){ inp.readOnly = true; nextOpen(inp); finished(); }
+      });
+      inp.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); if(inp.value && inp.value !== inp.dataset.a) inp.classList.add('ko'); } });
+    });
+    document.getElementById('peek').addEventListener('click', () => {
+      const i = inputs.find(x => !x.readOnly); if(!i) return;
+      T.helped = true; i.value = i.dataset.a; i.readOnly = true; i.classList.remove('ko'); i.classList.add('peek'); nextOpen(i); finished();
+    });
+    inputs[0].focus();
+  }
+  function tableauEnd(){
+    if(!T.helped){ award('tableau'); store.set('tableaux', String(Number(store.get('tableaux') || 0) + 1)); }
+    show('end', '<div class="result"><div class="grade">3/3</div><p class="comment">' + (T.helped ? 'Bien joué !' : 'Parfait, sans indice !') + '</p>' +
+      (T.helped ? '<p class="lead">Recommence sans indice pour gagner la ceinture !</p>' : '') +
+      '<div class="actions"><button type="button" class="btn primary" id="again">Rejouer</button><button type="button" class="btn" id="back">Menu</button></div></div>');
+    document.getElementById('again').addEventListener('click', startTableau);
+    document.getElementById('back').addEventListener('click', menu);
+    document.getElementById('again').focus();
+  }
+
+  /* ---------- results ---------- */
+  function finish(o){
+    const best = Number(store.get(o.key) || 0), isNew = o.score > best;
+    if(isNew) store.set(o.key, o.score);
+    const r = o.score / o.total;
+    const missed = [...new Set(o.missed)];
+    show('end', '<div class="result"><div class="grade">' + o.score + '/' + o.total + '</div>' +
+      '<p class="comment">' + (r === 1 ? 'Parfait !' : r >= .8 ? 'Très bien !' : r >= .6 ? 'Bien, continue !' : 'Entraîne-toi encore !') + '</p>' +
+      (isNew && best ? '<span class="newrec">Nouveau record !</span>' : '') +
+      (missed.length ? '<div class="missed"><p>À revoir :</p><ul>' + missed.map(x => '<li>' + x + '</li>').join('') + '</ul></div>' : '') +
+      '<div class="actions"><button type="button" class="btn primary" id="again">Rejouer</button><button type="button" class="btn" id="back">Menu</button></div></div>');
+    document.getElementById('again').addEventListener('click', o.again);
+    document.getElementById('back').addEventListener('click', menu);
+    document.getElementById('again').focus();
+  }
+
+  menu();
+})();
+</script>
+</body>
+</html>
