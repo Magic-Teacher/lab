@@ -5,6 +5,8 @@ FOLDER CONTENTS
   liens.js             EVERYTHING you edit: links, classes, colors, bonus activities, rules, teacher links
   missions-modele.csv  template to import into Google Sheets for the "Mission du jour"
   jeux/                your own exercises (each one is a single .html file)
+  icones/              the Le Lab icon: icone.svg (full) and icone-petite.svg (browser tab) are the
+                       originals; the .png files come from them; le-lab.ico is for Windows shortcuts
   robots.txt           asks search engines not to list the site
 
 PAGE ADDRESSES (useful for desktop shortcuts; the teacher corner lists them all with a Copy button)
