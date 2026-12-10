@@ -65,6 +65,20 @@ h2{font-family:var(--magic);font-weight:400;font-size:30px;line-height:1.15;marg
 .sc .combo{font-size:1.25rem}
 .sc.lit{border-color:var(--good);box-shadow:0 0 26px rgba(111,234,158,.45);transform:scale(1.03)}
 .sc .tag{font-size:.85rem;color:var(--soft)}
+/* the forbidden shortcuts (Cmd/Ctrl + T and W) */
+.sc.forbid{border-color:rgba(255,122,133,.6)}
+.sc .tag.forbid,.nopress{color:var(--bad);font-weight:700}
+.sc .tag.forbid{font-size:1rem}
+.tip.warntip{background:rgba(255,122,133,.12);border:2px solid var(--bad);color:var(--ink);font-weight:700}
+.nopress{margin:14px 0 0;font-size:1.15rem}
+.warnbox{background:var(--card);border:3px solid var(--bad);border-radius:24px;padding:26px 22px;text-align:center;box-shadow:0 0 30px rgba(255,122,133,.3)}
+.warnbox h3{margin:0 0 18px;font-size:1.6rem;line-height:1.25;color:var(--bad)}
+.warnbox p{margin:0 auto;max-width:620px;font-size:1.15rem}
+.nokeys{display:flex;justify-content:center;flex-wrap:wrap;gap:22px 40px;margin:0 0 20px}
+.nokey{display:inline-flex;flex-direction:column;align-items:center;gap:8px}
+.nokey small{font-size:1rem;color:var(--soft)}
+.combo.no{display:inline-block;position:relative}
+.combo.no::after{content:'';position:absolute;left:-8%;right:-8%;top:50%;height:5px;margin-top:-2px;background:var(--bad);border-radius:3px;transform:rotate(-12deg)}
 
 /* challenge */
 .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
@@ -171,7 +185,7 @@ textarea.field{min-height:110px;resize:vertical}
   ];
   const L = window.LabOutils;
   const award = id => { if(L) L.award('raccourcis', STEPS, id, lang); };
-  const VOICE = '.lead, .tip, .stage .ask, .stage .what, .mstep h3, .mstep ol li';
+  const VOICE = '.lead, .tip, .stage .ask, .stage .what, .mstep h3, .mstep ol li, .warnbox p, .nopress';
 
   /* ---------- texts ---------- */
   const TX = {
@@ -184,7 +198,15 @@ textarea.field{min-height:110px;resize:vertical}
       missions: 'Missions', missionsD: 'Utilise les raccourcis pour de vrai.',
       record: n => 'Record\u00a0: ' + n,
       tryIt: 'Essaie\u00a0! Garde la touche ' + MOD_LABEL + ' enfoncée et appuie sur une lettre\u00a0: la bonne carte s’allume.',
-      onlyQuiz: 'à connaître (pas à tester ici)',
+      forbidTag: '🚫 Interdit ici : n’appuie pas !',
+      warnTip: '⚠️ ' + MOD_LABEL + ' + T et ' + MOD_LABEL + ' + W : n’essaie JAMAIS ces deux raccourcis ici. Ils ouvrent et ferment des onglets, et tu perdrais ta page.',
+      warnTitle: '⚠️ 2 raccourcis INTERDITS pendant le défi',
+      warnT: 'ouvre un onglet', warnW: 'ferme ta page',
+      warnText: 'N’appuie jamais sur ces touches ici : tu quitterais le défi. Quand une question parle d’onglet, clique sur la bonne réponse avec la souris.',
+      warnOk: 'J’ai compris, on commence !',
+      nopress: '🚫 N’appuie pas sur ces touches : clique sur la bonne réponse avec la souris.',
+      noKeys: 'Pas avec le clavier : clique sur la bonne réponse !',
+      stayHere: 'Reste sur cette page ! ' + MOD_LABEL + ' + T et ' + MOD_LABEL + ' + W sont interdits pendant le défi.',
       doIt: 'Fais ce raccourci\u00a0:',
       press: 'Appuie sur les touches de ton clavier',
       whichOne: 'Quel raccourci permet de…',
@@ -210,7 +232,15 @@ textarea.field{min-height:110px;resize:vertical}
       missions: 'Missions', missionsD: 'Use the shortcuts for real.',
       record: n => 'Best: ' + n,
       tryIt: 'Try it! Hold down ' + MOD_LABEL + ' and press a letter: the right card lights up.',
-      onlyQuiz: 'good to know (not tested here)',
+      forbidTag: '🚫 Not here: do not press!',
+      warnTip: '⚠️ ' + MOD_LABEL + ' + T and ' + MOD_LABEL + ' + W: NEVER try these two shortcuts here. They open and close tabs, and you would lose your page.',
+      warnTitle: '⚠️ 2 shortcuts are NOT ALLOWED in the challenge',
+      warnT: 'opens a tab', warnW: 'closes your page',
+      warnText: 'Never press these keys here: you would leave the challenge. When a question is about tabs, click the right answer with the mouse.',
+      warnOk: 'Got it, let’s start!',
+      nopress: '🚫 Do not press these keys: click the right answer with the mouse.',
+      noKeys: 'Not with the keyboard: click the right answer!',
+      stayHere: 'Stay on this page! ' + MOD_LABEL + ' + T and ' + MOD_LABEL + ' + W are not allowed in the challenge.',
       doIt: 'Do this shortcut:',
       press: 'Press the keys on your keyboard',
       whichOne: 'Which shortcut lets you…',
@@ -249,7 +279,7 @@ textarea.field{min-height:110px;resize:vertical}
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const t = () => TX[lang];
   const name = s => s[lang];
-  const combo = (key, big) => '<span class="combo' + (big ? ' big' : '') + '"><span class="kc">' + MOD_LABEL + '</span><span class="plus">+</span><span class="kc">' + key.toUpperCase() + '</span></span>';
+  const combo = (key, big, no) => '<span class="combo' + (big ? ' big' : '') + (no ? ' no' : '') + '"><span class="kc">' + MOD_LABEL + '</span><span class="plus">+</span><span class="kc">' + key.toUpperCase() + '</span></span>';
   const rnd = a => a[Math.floor(Math.random() * a.length)];
   const shuffle = a => { for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const pool = () => SC.filter(s => s.lvl <= level);
@@ -270,9 +300,13 @@ textarea.field{min-height:110px;resize:vertical}
   document.addEventListener('keydown', e => { if(keyHandler) keyHandler(e); });
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
     lang = b.dataset.lang; store.set('lang', lang);
-    if(screen === 'menu') menu(); else if(screen === 'learn') learn(); else menu();
+    if(screen === 'menu') menu(); else if(screen === 'learn') learn(); else if(screen === 'defiwarn') defiWarning(); else menu();
   }));
   document.getElementById('menuBtn').addEventListener('click', menu);
+  // A student who pressed the forbidden keys comes back to this page: remind them
+  document.addEventListener('visibilitychange', () => {
+    if(document.visibilityState === 'visible' && screen === 'defi' && D && !D.locked) feedback(false, t().stayHere);
+  });
   document.getElementById('portal').addEventListener('click', () => guard(false));
 
   /* ---------- menu ---------- */
@@ -301,9 +335,10 @@ textarea.field{min-height:110px;resize:vertical}
   function learn(){
     show('learn',
       '<h2>' + t().learn + '</h2><p class="tip">' + t().tryIt + '</p>' +
+      (pool().some(s => !s.press) ? '<p class="tip warntip">' + t().warnTip + '</p>' : '') +
       '<div class="grid">' + pool().map(s =>
-        '<div class="sc" id="sc-' + s.id + '"><span class="name"><span class="em" aria-hidden="true">' + s.em + '</span>' + esc(name(s)) + '</span>' +
-        combo(s.key) + (s.press ? '' : '<span class="tag">' + t().onlyQuiz + '</span>') + '</div>').join('') + '</div>');
+        '<div class="sc' + (s.press ? '' : ' forbid') + '" id="sc-' + s.id + '"><span class="name"><span class="em" aria-hidden="true">' + s.em + '</span>' + esc(name(s)) + '</span>' +
+        combo(s.key) + (s.press ? '' : '<span class="tag forbid">' + t().forbidTag + '</span>') + '</div>').join('') + '</div>');
     keyHandler = e => {
       if(!modDown(e) || e.key.length !== 1) return;
       const s = byKey[e.key.toLowerCase()];
@@ -317,7 +352,20 @@ textarea.field{min-height:110px;resize:vertical}
 
   /* ---------- challenge ---------- */
   let D = null;
+  // Level 2 includes Cmd/Ctrl + T and W: a warning students must click through comes first
   function startDefi(){
+    if(pool().some(s => !s.press)) defiWarning(); else runDefi();
+  }
+  function defiWarning(){
+    const nk = (k, txt) => '<span class="nokey">' + combo(k, true, true) + '<small>' + txt + '</small></span>';
+    show('defiwarn', '<h2>' + t().defi + '</h2><div class="warnbox"><h3>' + t().warnTitle + '</h3>' +
+      '<div class="nokeys">' + nk('t', t().warnT) + nk('w', t().warnW) + '</div>' +
+      '<p>' + t().warnText + '</p>' +
+      '<div class="actions"><button type="button" class="btn primary" id="go">' + t().warnOk + '</button></div></div>');
+    document.getElementById('go').addEventListener('click', runDefi);
+    document.getElementById('go').focus();
+  }
+  function runDefi(){
     const p = pool();
     let list = [];
     while(list.length < 10) list = list.concat(shuffle(p.slice()));
@@ -336,6 +384,7 @@ textarea.field{min-height:110px;resize:vertical}
     } else {
       const keys = shuffle([s.key].concat(shuffle(['t', 'w', 'n', 'q'].filter(k => k !== s.key)).slice(0, 2)));
       body = '<p class="ask">' + t().whichOne + '</p><p class="what"><span class="em" aria-hidden="true">' + s.em + '</span>' + esc(name(s).charAt(0).toLowerCase() + name(s).slice(1)) + '\u00a0?</p>' +
+             '<p class="nopress">' + t().nopress + '</p>' +
              '<div class="opts">' + keys.map(k => '<button type="button" class="opt" data-k="' + k + '">' + combo(k) + '</button>').join('') + '</div>';
     }
     show('defi', '<div class="top">' + dots() + '<span class="count">' + t().q(D.i + 1, D.qs.length) + '</span></div>' +
@@ -354,6 +403,11 @@ textarea.field{min-height:110px;resize:vertical}
         else { const other = byKey[k]; answer(false, other ? t().notThat({ k: k.toUpperCase(), t: name(other) }) : t().notThatAny); }
       };
     } else {
+      // keyboard shortcuts are the wrong way to answer here (the browser keeps T and W for itself)
+      keyHandler = e => {
+        if(D.locked || !modDown(e) || e.key.length !== 1) return;
+        e.preventDefault(); feedback(false, t().noKeys);
+      };
       app.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
         if(D.locked) return;
         if(b.dataset.k === s.key){ b.classList.add('right'); answer(true); }
