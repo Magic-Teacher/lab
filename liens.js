@@ -126,7 +126,7 @@ const LIENS = [
   { section: "sites", groupe: "Jeux et découvertes", titre: "Interland", texte: "La sécurité sur Internet (français)", texteEn: "Online safety (French)", icone: "🛡️",
     lien: "https://beinternetawesome.withgoogle.com/fr_all/interland/", pour: ["tous", "club"], sauf: ["ce1-1", "ce2-1", "cm1-1", "cm2-1"] },
   { section: "sites", groupe: "Jeux et découvertes", titre: "Lumni : la cité romaine", texte: "Explorer une ville romaine", icone: "🏛️",
-    lien: "https://www.lumni.fr/jeu/cite-romaine", pour: ["ce2-2", "ce2-3", "ce2-4"] },
+    lien: "https://www.lumni.fr/jeux-educatifs/jeu-cite-romaine/", pour: ["ce2-2", "ce2-3", "ce2-4"] },
 
   // Nos exercices
   { section: "exercices", titre: "Conjugaison : le présent", texte: "Les 10 verbes à connaître", icone: "✏️",
