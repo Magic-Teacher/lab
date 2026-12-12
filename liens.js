@@ -135,6 +135,8 @@ const LIENS = [
     lien: "jeux/verbes-er-present.html", pour: ["ce1"], sauf: ["ce1-1"] },
   { section: "exercices", titre: "Conjugaison : les 4 temps", texte: "Présent, futur, imparfait, passé composé", icone: "📚",
     lien: "jeux/conjugaison-4-temps.html", pour: ["ce2", "cm1"], sauf: ["ce1-1", "ce2-1", "cm1-1", "cm2-1"] },
+  { section: "exercices", titre: "Le présent : les terminaisons", texte: "1er, 2e et 3e groupes, verbes à part", icone: "📋",
+    lien: "jeux/terminaisons-present.html", pour: ["cm1"], sauf: ["cm1-1"] },
   { section: "gestes", titre: "La souris", texte: "Cliquer, glisser, sélectionner", titreEn: "The mouse", texteEn: "Click, drag, select", icone: "🖱️",
     lien: "jeux/la-souris.html", pour: ["ce1", "ce2"] },
   { section: "gestes", titre: "Les raccourcis clavier", texte: "Copier, coller, annuler…", titreEn: "Keyboard shortcuts", texteEn: "Copy, paste, undo…", icone: "⌨️",
