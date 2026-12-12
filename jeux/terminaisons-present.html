@@ -43,6 +43,7 @@ h2{font-family:var(--magic);font-weight:400;font-size:30px;line-height:1.15;marg
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .card{font:inherit;text-align:left;color:var(--ink);background:var(--card);border:2px solid rgba(241,236,255,.14);border-radius:20px;padding:22px;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,box-shadow .2s,transform .2s}
 .card:hover,.card:focus-visible{border-color:var(--acc);box-shadow:0 0 24px var(--accg);transform:translateY(-2px)}
+a.card{text-decoration:none}
 .card .em{font-size:40px;line-height:1}
 .card .t{font-weight:700;font-size:1.3rem}
 .card .d{color:var(--soft);font-size:1rem}
@@ -385,6 +386,7 @@ input.meh,input.peek{border-color:#B08CFF!important;background:#EFE8FF!important
         card('term', '🎯', 'La bonne terminaison', 'Complète la fin du verbe.', rec('term') ? 'Record : ' + rec('term') + '/10' : '') +
         card('grand', '📝', 'Le grand tableau', 'Conjugue 3 verbes en entier.', store.get('grands') ? 'Tableaux réussis : ' + store.get('grands') : '') +
         card('ecrire', '✍️', 'J’écris le verbe', 'Écris le verbe conjugué dans la phrase.', rec('ecrire') ? 'Record : ' + rec('ecrire') + '/10' : '') +
+        '<a class="card" href="troisieme-groupe.html' + (classId ? '#' + classId : '') + '"><span class="em">🔁</span><span class="t">Entraînement 3e groupe</span><span class="d">Les radicaux qui changent, famille par famille.</span></a>' +
       '</div>');
     app.querySelector('[data-go="tableau"]').addEventListener('click', () => table('er'));
     ['colonne', 'term', 'ecrire'].forEach(k => app.querySelector('[data-go="' + k + '"]').addEventListener('click', () => startRound(k)));
